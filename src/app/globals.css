@@ -1,21 +1,132 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-blue: #1d4ed8;
-  --color-brand-blue-dark: #1e3a8a;
-  --color-brand-white: #ffffff;
-  --color-brand-gray-50: #f9fafb;
-  --color-brand-gray-200: #e5e7eb;
-  --color-brand-gray-700: #374151;
-  --color-brand-gray-900: #111827;
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-whatsapp: var(--whatsapp);
+  --color-area: var(--area);
+  --color-on-brand: var(--on-brand);
+  --color-on-area: var(--on-area);
+  --color-on-whatsapp: var(--on-whatsapp);
+  --color-on-deep: var(--on-deep);
+  --color-stat: var(--stat);
+  --color-gold: var(--gold);
+  --color-icon-surface: var(--icon-surface);
+  --color-logo-card: var(--logo-card);
+  --color-logo-card-line: var(--logo-card-line);
 }
 
 :root {
   color-scheme: light;
+  --ink: #13233a;
+  --muted: #536479;
+  --surface: #ffffff;
+  --surface-strong: #eef6fb;
+  --line: #dbe6ee;
+  --brand: #087f9b;
+  --brand-deep: #123e68;
+  --whatsapp: #137a45;
+  --area: #087f93;
+  --on-brand: #ffffff;
+  --on-area: #ffffff;
+  --on-whatsapp: #ffffff;
+  --on-deep: #ffffff;
+  --stat: #087f93;
+  --gold: #eab308;
+  --icon-surface: #e5f3f7;
+  --logo-card: #ffffff;
+  --logo-card-line: #dbe6ee;
+  --hero-background: linear-gradient(
+    112deg,
+    #fbfdff 0%,
+    #f1f8fc 58%,
+    #e7f6fc 100%
+  );
+}
+
+.dark {
+  color-scheme: dark;
+  --ink: #edf7fb;
+  --muted: #b3c4d2;
+  --surface: #0b1a2b;
+  --surface-strong: #10243a;
+  --line: #294158;
+  --brand: #62c7d8;
+  --brand-deep: #9edce6;
+  --whatsapp: #137a45;
+  --area: #07586d;
+  --on-brand: #0b1a2b;
+  --on-area: #ffffff;
+  --on-whatsapp: #ffffff;
+  --on-deep: #0b1a2b;
+  --stat: #07586d;
+  --icon-surface: #173d50;
+  --logo-card: #ffffff;
+  --logo-card-line: #d5e0e8;
+  --hero-background: linear-gradient(
+    112deg,
+    #0b1a2b 0%,
+    #10243a 58%,
+    #12364a 100%
+  );
+}
+
+.hero-surface {
+  background: var(--hero-background);
+}
+
+.logo-light {
+  display: block;
+}
+
+.logo-dark {
+  display: none;
+}
+
+.dark .logo-light {
+  display: none;
+}
+
+.dark .logo-dark {
+  display: block;
 }
 
 body {
   margin: 0;
-  background: var(--color-brand-white);
-  color: var(--color-brand-gray-900);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: Arial, "Helvetica Neue", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
 }
