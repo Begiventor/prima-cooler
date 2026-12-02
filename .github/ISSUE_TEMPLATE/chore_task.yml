@@ -1,0 +1,59 @@
+name: Chore & Maintenance
+description: Tugas konfigurasi, CI/CD, dependency, SEO teknis, optimasi performa, atau dokumentasi.
+title: "[Chore]: "
+labels:
+  - chore
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gunakan template ini untuk pekerjaan pemeliharaan (`chore`) seperti konfigurasi build, CI/CD, pembaruan SEO teknis, optimasi bundle, atau dokumentasi.
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Kategori Pekerjaan
+      options:
+        - Konfigurasi / Build / CI-CD
+        - SEO Teknis (Sitemap, Robots, JSON-LD, Metadata)
+        - Optimasi Performa & Asset
+        - Dependency & TypeScript Strictness
+        - Dokumentasi / Dataset
+        - Refactor Terbatas
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Deskripsi Tugas
+      description: Jelaskan ruang lingkup pekerjaan teknis yang perlu dilakukan.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Kriteria Selesai (Definition of Done)
+      description: Hasil terukur apa yang harus terverifikasi setelah pekerjaan ini selesai?
+      placeholder: |
+        - [ ] Typecheck, lint, dan build berjalan tanpa error
+        - [ ] Tidak ada perubahan perilaku UI atau URL publik yang tidak diinginkan
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Batasan & Risiko (Opsional)
+      description: Tuliskan area sensitif atau potensi dampak yang perlu diperhatikan saat review.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: guardrails
+    attributes:
+      label: Guardrails
+      options:
+        - label: Tugas ini tidak menonaktifkan TypeScript strictness, SEO indexing, atau merusak route yang sudah ada.
+          required: true

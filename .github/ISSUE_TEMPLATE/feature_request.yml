@@ -1,0 +1,69 @@
+name: Feature Request
+description: Ajukan fitur baru, halaman publik baru, section landing page, atau peningkatan konversi & SEO.
+title: "[Feat]: "
+labels:
+  - enhancement
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gunakan template ini untuk mengusulkan fitur baru pada website **Prima Cooler**.
+        Seluruh fitur baru diharapkan menjaga arsitektur **static-first**, **TypeScript strict**, **SEO-safe**, dan mendukung konversi **Direct WhatsApp & Gmail**.
+
+  - type: input
+    id: summary
+    attributes:
+      label: Ringkasan Fitur
+      description: Jelaskan fitur atau halaman yang diusulkan secara ringkas.
+      placeholder: "Contoh: Tambahkan halaman detail layanan perbaikan chiller komersial"
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Latar Belakang & Tujuan
+      description: Masalah apa yang ingin diselesaikan atau nilai bisnis apa yang ingin dicapai?
+      placeholder: "Contoh: Memudahkan calon pelanggan industri menemukan informasi layanan chiller dan langsung menghubungi via WA/Gmail."
+    validations:
+      required: true
+
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Spesifikasi & Kriteria Penerimaan (Acceptance Criteria)
+      description: Daftarkan poin kebutuhan fungsional agar fitur dianggap selesai.
+      placeholder: |
+        - [ ] Halaman responsif di desktop dan mobile
+        - [ ] CTA Direct WhatsApp & Gmail terhubung ke config terpusat
+        - [ ] Metadata SEO (title, description, canonical, JSON-LD) lengkap
+    validations:
+      required: true
+
+  - type: input
+    id: seo_target
+    attributes:
+      label: Target Route & Keyword SEO (Opsional)
+      description: Jika menambah halaman atau section publik, tuliskan target URL dan keyword utamanya.
+      placeholder: "Contoh: /layanan/service-chiller — keyword: jasa service chiller"
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Referensi Desain / Catatan Tambahan (Opsional)
+      description: Lampirkan screenshot referensi, tautan dokumen, atau catatan implementasi.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: standards
+    attributes:
+      label: Kesesuaian Standar Prima Cooler
+      options:
+        - label: Fitur menjaga target performa (LCP < 1.5s, INP < 100ms, CLS < 0.05) dan TypeScript strict.
+          required: false
+        - label: Data bisnis (nomor WA, email, alamat, harga) tidak dikarang dan memakai config/placeholder resmi.
+          required: false

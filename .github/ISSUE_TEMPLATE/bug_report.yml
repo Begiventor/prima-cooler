@@ -1,0 +1,102 @@
+name: Bug Report
+description: Laporkan bug tampilan, error TypeScript/build, masalah SEO/indexing, performa, atau kendala CTA WhatsApp & Gmail.
+title: "[Bug]: "
+labels:
+  - bug
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Terima kasih sudah melaporkan masalah pada proyek **Prima Cooler**.
+        Pastikan Anda belum menemukan issue serupa dan **tidak menyertakan** data sensitif, API key, atau kredensial pribadi.
+
+  - type: input
+    id: summary
+    attributes:
+      label: Ringkasan Masalah
+      description: Jelaskan masalah secara singkat dan spesifik dalam satu kalimat.
+      placeholder: "Contoh: Tombol Direct WhatsApp di halaman layanan tidak melakukan URL encoding"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / Kategori Dampak
+      description: Pilih area utama yang terdampak oleh bug ini.
+      options:
+        - UI / Layout / Responsif
+        - SEO & Google Indexing
+        - Performa / Core Web Vitals (LCP, INP, CLS)
+        - Konversi CTA (WhatsApp & Gmail)
+        - TypeScript / Lint / Build
+        - Lainnya
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Deskripsi Masalah & Perilaku yang Diharapkan
+      description: Jelaskan apa yang terjadi saat ini dan bagaimana seharusnya sistem bekerja.
+      placeholder: |
+        **Perilaku saat ini:**
+        ...
+
+        **Perilaku yang diharapkan:**
+        ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Langkah Reproduksi
+      description: Tuliskan langkah-langkah untuk memicu bug ini secara berurutan.
+      placeholder: |
+        1. Buka halaman '...'
+        2. Klik tombol '...'
+        3. Lihat error / ketidaksesuaian pada '...'
+    validations:
+      required: true
+
+  - type: input
+    id: route_url
+    attributes:
+      label: Route / URL Terdampak
+      description: Cantumkan path halaman atau URL jika relevan.
+      placeholder: "Contoh: / atau /layanan/service-ac"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Lingkungan / Perangkat
+      options:
+        - Desktop (Chrome / Edge / Firefox / Safari)
+        - Mobile (Android / iOS)
+        - Keduanya (Desktop & Mobile)
+        - Local CLI / Build / CI Environment
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log Error / Screenshot
+      description: Tempelkan pesan error console, output build, atau lampirkan screenshot di sini.
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist Pra-Submit
+      options:
+        - label: Saya telah memeriksa bahwa issue serupa belum ada sebelumnya.
+          required: true
+        - label: Laporan ini tidak mengandung data sensitif, token, atau kredensial.
+          required: true
