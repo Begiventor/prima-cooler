@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { siteConfig } from "@/lib/config";
 import { createPageMetadata } from "@/lib/seo";
 import "./globals.css";
+import "@/components/sections/refrigerator-page.css";
 
 export const metadata: Metadata = createPageMetadata({
   title: `${siteConfig.brand} | Company Profile`,
