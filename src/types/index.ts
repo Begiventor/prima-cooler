@@ -7,5 +7,6 @@ export interface SiteConfig {
     email: string;
     address: string;
     operatingHours: string;
+    operatingHoursSchema: string;
   };
 }
