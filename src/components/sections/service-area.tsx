@@ -39,7 +39,8 @@ export function ServiceArea() {
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-7 inline-flex h-11 items-center gap-2 rounded-md bg-surface px-5 text-sm font-bold text-area shadow-sm hover:-translate-y-0.5"
+            className="mt-7 inline-flex h-11 items-center gap-2 rounded-md bg-surface px-5 text-sm font-bold shadow-sm hover:-translate-y-0.5"
+            style={{ color: "var(--brand)" }}
           >
             <span aria-hidden="true" className="text-base">
               ⌖

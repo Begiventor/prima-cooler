@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import showcase from "@/assets/chiller/showcase.png";
+import wineCta from "@/assets/chiller/wine-cta.png";
 import { ChillerBookingButton } from "@/components/sections/ChillerBookingButton";
 import { ChillerBookingProvider } from "@/components/sections/ChillerBookingProvider";
-import { ChillerSiteFooter } from "@/components/shared/ChillerSiteFooter";
-import { ChillerSiteHeader } from "@/components/shared/ChillerSiteHeader";
+import { Footer } from "@/components/sections/footer";
+import { Header } from "@/components/sections/header";
 import { chillerIssues, chillerServices } from "@/modules/services/chiller";
 import {
   createBreadcrumbJsonLd,
@@ -35,7 +37,7 @@ export const metadata = createPageMetadata({
     "Konsultasikan perbaikan chiller, showcase, dan cold display untuk usaha Anda. Pilih jenis unit dan keluhan, lalu hubungi Prima Cooler via WhatsApp.",
   canonicalPath: "/chiller",
   keywords: ["service chiller", "jasa service chiller", "perbaikan chiller"],
-  ogImage: "/images/chiller/showcase.png",
+  ogImage: showcase.src,
 });
 
 const serviceSteps = [
@@ -69,7 +71,7 @@ const serviceSteps = [
 export default function ChillerPage() {
   return (
     <ChillerBookingProvider>
-      <ChillerSiteHeader />
+      <Header activePage="chiller" />
       <main>
         <script
           dangerouslySetInnerHTML={{
@@ -135,7 +137,7 @@ export default function ChillerPage() {
                   fetchPriority="high"
                   height={510}
                   priority
-                  src="/images/chiller/showcase.png"
+                  src={showcase}
                   width={700}
                 />
                 <span className="image-caption">
@@ -286,14 +288,14 @@ export default function ChillerPage() {
                 className="contact-banner__image image-cover"
                 height={377}
                 loading="lazy"
-                src="/images/chiller/wine-cta.png"
+                src={wineCta}
                 width={371}
               />
             </div>
           </div>
         </section>
       </main>
-      <ChillerSiteFooter />
+      <Footer />
     </ChillerBookingProvider>
   );
 }

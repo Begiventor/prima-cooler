@@ -8,7 +8,7 @@ import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { WhatsappIcon } from "@/components/sections/whatsapp-icon";
 import { siteConfig } from "@/lib/config";
 
-type HeaderPage = "home" | "kulkas" | "freezer";
+type HeaderPage = "home" | "kulkas" | "freezer" | "chiller" | "kontak";
 
 interface HeaderProps {
   action?: ReactNode;
@@ -33,11 +33,13 @@ export function Header({ action, activePage = "home" }: HeaderProps) {
     },
     {
       label: "Chiller",
-      href: activePage === "home" ? "#testimoni" : "#contact",
+      href: "/chiller",
+      page: "chiller",
     },
     {
       label: "Kontak Kami",
-      href: activePage === "home" ? "#kontak" : "#contact",
+      href: "/kontak-kami",
+      page: "kontak",
     },
   ];
 

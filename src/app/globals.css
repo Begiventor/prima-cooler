@@ -1357,6 +1357,9 @@ input:focus-visible {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+body {
   background: var(--surface);
   color: var(--ink);
   font-family: Arial, "Helvetica Neue", sans-serif;
@@ -1388,4 +1391,194 @@ a {
 :focus-visible {
   outline: 3px solid var(--brand);
   outline-offset: 3px;
+}
+
+.contact-page {
+  --contact-hero: #f7fafc;
+  --contact-panel: #edf7fa;
+  --contact-panel-line: #d6e7ed;
+  --contact-panel-note: #cfe2e9;
+  --contact-link: #087fbd;
+  --contact-whatsapp-link: #168342;
+  --contact-whatsapp-surface: #effcf4;
+  --contact-whatsapp-line: #b8f0d1;
+  --contact-coverage: #f7fafc;
+  --contact-process: #f8fbfc;
+  --contact-process-line: #8bd0df;
+  --contact-action: #102e54;
+  --contact-action-hover: #16416f;
+  --contact-action-text: #ffffff;
+  --contact-motif: rgb(7 132 198 / 10%);
+  --contact-motif-highlight: rgb(255 255 255 / 30%);
+  --contact-marker-fill: #f8fbfc;
+  --contact-marker-primary: #0784c6;
+  --contact-marker-secondary: #8bd0df;
+}
+
+.dark .contact-page,
+html[data-theme="dark"] .contact-page {
+  --contact-hero: #0f2135;
+  --contact-panel: #15344c;
+  --contact-panel-line: #2f5972;
+  --contact-panel-note: #38637c;
+  --contact-link: #72d5ff;
+  --contact-whatsapp-link: #67e69b;
+  --contact-whatsapp-surface: #10382c;
+  --contact-whatsapp-line: #2c7656;
+  --contact-coverage: #10283e;
+  --contact-process: #132d44;
+  --contact-process-line: #4d9fbc;
+  --contact-action: #1b9ac0;
+  --contact-action-hover: #51c8e5;
+  --contact-action-text: #071a2b;
+  --contact-motif: rgb(114 213 255 / 20%);
+  --contact-motif-highlight: rgb(237 247 251 / 8%);
+  --contact-marker-fill: #132d44;
+  --contact-marker-primary: #72d5ff;
+  --contact-marker-secondary: #4d9fbc;
+}
+
+.contact-hero,
+.contact-coverage {
+  background: var(--contact-hero);
+}
+
+.contact-coverage {
+  background: var(--contact-coverage);
+}
+
+.contact-eyebrow,
+.contact-link {
+  color: var(--contact-link);
+}
+
+.contact-link:hover,
+.contact-link:focus-visible {
+  color: var(--brand);
+}
+
+.contact-whatsapp-link {
+  color: var(--contact-whatsapp-link);
+}
+
+.contact-method-card {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.contact-method-card--whatsapp {
+  background: var(--contact-whatsapp-surface);
+  border-color: var(--contact-whatsapp-line);
+}
+
+.contact-consultation-panel {
+  background: var(--contact-panel);
+  border-color: var(--contact-panel-line);
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+}
+
+.contact-panel-note {
+  border-color: var(--contact-panel-note);
+}
+
+.contact-area-action {
+  background: var(--contact-action);
+  color: var(--contact-action-text);
+}
+
+.contact-area-action:hover,
+.contact-area-action:focus-visible {
+  background: var(--contact-action-hover);
+  color: var(--contact-action-text);
+}
+
+.contact-consultation-panel::before {
+  background:
+    repeating-radial-gradient(
+      circle at 100% 0%,
+      transparent 0 25px,
+      var(--contact-motif) 26px 27px,
+      transparent 28px 49px
+    ),
+    linear-gradient(135deg, transparent 30%, var(--contact-motif-highlight));
+  content: "";
+  height: 220px;
+  pointer-events: none;
+  position: absolute;
+  right: -52px;
+  top: -64px;
+  transform: rotate(14deg);
+  width: 250px;
+  z-index: -1;
+}
+
+.contact-process-list {
+  position: relative;
+}
+
+.contact-process-step {
+  background: var(--contact-process);
+  border-color: var(--contact-process-line);
+  position: relative;
+}
+
+.contact-process-step::after {
+  background: linear-gradient(90deg, transparent, var(--contact-process-line));
+  content: "";
+  height: 1px;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 32px;
+  width: 38%;
+}
+
+.contact-process-step:last-child::after {
+  display: none;
+}
+
+.contact-process-marker {
+  align-items: center;
+  background:
+    linear-gradient(var(--contact-marker-fill), var(--contact-marker-fill))
+      padding-box,
+    conic-gradient(
+        from 0deg,
+        var(--contact-marker-primary) 0 8%,
+        transparent 8% 17%,
+        var(--contact-marker-secondary) 17% 25%,
+        transparent 25% 34%,
+        var(--contact-marker-primary) 34% 42%,
+        transparent 42% 51%,
+        var(--contact-marker-secondary) 51% 59%,
+        transparent 59% 68%,
+        var(--contact-marker-primary) 68% 76%,
+        transparent 76% 85%,
+        var(--contact-marker-secondary) 85% 93%,
+        transparent 93% 100%
+      )
+      border-box;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  color: var(--contact-marker-primary);
+  display: inline-flex;
+  font-size: 0.8rem;
+  font-weight: 900;
+  height: 40px;
+  justify-content: center;
+  letter-spacing: 0.04em;
+  position: relative;
+  width: 40px;
+}
+
+@media (max-width: 767px) {
+  .contact-consultation-panel::before {
+    right: -110px;
+  }
+
+  .contact-process-step::after {
+    display: none;
+  }
 }

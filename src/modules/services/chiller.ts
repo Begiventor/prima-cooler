@@ -1,3 +1,7 @@
+import cakeDisplay from "@/assets/chiller/cake-display.png";
+import counter from "@/assets/chiller/counter.png";
+import undercounter from "@/assets/chiller/undercounter.png";
+import wine from "@/assets/chiller/wine.png";
 import type { ServiceItem } from "@/types/services";
 
 export interface ChillerService extends ServiceItem {
@@ -19,7 +23,7 @@ export const chillerServices = [
     summary: "Chiller bawah meja untuk kebutuhan penyimpanan di area kerja.",
     seoDescription:
       "Informasi layanan perbaikan under counter chiller. Konsultasikan kondisi unit dan keluhan kepada Prima Cooler.",
-    image: "/images/chiller/undercounter.png",
+    image: undercounter.src,
     imageAlt: "Under counter chiller di area dapur usaha",
     highlights: ["Penyimpanan bawah meja", "Untuk area kerja dapur"],
     detail:
@@ -38,7 +42,7 @@ export const chillerServices = [
     summary: "Chiller counter untuk penyimpanan bahan dan kebutuhan komersial.",
     seoDescription:
       "Konsultasikan perbaikan chiller counter untuk kebutuhan usaha. Sampaikan keluhan unit kepada Prima Cooler.",
-    image: "/images/chiller/counter.png",
+    image: counter.src,
     imageAlt: "Chiller counter stainless di area komersial",
     highlights: ["Permukaan kerja dan penyimpanan", "Unit pendingin komersial"],
     detail:
@@ -58,7 +62,7 @@ export const chillerServices = [
       "Pendingin khusus untuk penyimpanan minuman dalam kondisi terjaga.",
     seoDescription:
       "Konsultasikan pemeriksaan wine chiller dan sampaikan keluhan unit kepada Prima Cooler.",
-    image: "/images/chiller/wine.png",
+    image: wine.src,
     imageAlt: "Wine chiller dengan pintu kaca dan rak penyimpanan",
     highlights: ["Pintu kaca dan rak penyimpanan", "Untuk penyimpanan minuman"],
     detail:
@@ -77,7 +81,7 @@ export const chillerServices = [
     summary: "Showcase pendingin untuk menampilkan kue dan produk dessert.",
     seoDescription:
       "Konsultasikan perbaikan cake display chiller atau showcase kue bersama Prima Cooler.",
-    image: "/images/chiller/cake-display.png",
+    image: cakeDisplay.src,
     imageAlt: "Cake display chiller untuk memajang kue dan dessert",
     highlights: ["Showcase dengan kaca", "Untuk kue dan dessert"],
     detail:

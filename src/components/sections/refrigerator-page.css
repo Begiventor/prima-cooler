@@ -1,3 +1,7 @@
+:root {
+  --page-green: #16c568;
+}
+
 .page {
   --page-bg: #ffffff;
   --page-foreground: #10233f;
@@ -1258,6 +1262,7 @@ body:has(.serviceOrderDialog[open]) {
 
 .serviceOrderWhatsApp[aria-disabled="true"] {
   cursor: not-allowed;
+  display: none;
 }
 
 .serviceOrderNote {
