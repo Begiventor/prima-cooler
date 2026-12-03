@@ -1,0 +1,69 @@
+import Image from "next/image";
+import companyProfile from "@/assets/images/home/company-profile.png";
+import { getWhatsappUrl } from "@/lib/links";
+import { heroTrust, homeContent } from "@/modules/home/content";
+import { WhatsappIcon } from "@/components/sections/whatsapp-icon";
+
+export function Hero() {
+  return (
+    <section id="beranda" className="hero-surface overflow-hidden">
+      <div className="mx-auto grid max-w-[1120px] items-center gap-8 px-4 py-8 sm:px-6 sm:py-12 min-[640px]:min-h-[360px] min-[640px]:grid-cols-[1.02fr_.98fr] min-[640px]:gap-4 min-[640px]:py-8 lg:min-h-0 lg:gap-8 lg:px-8 lg:py-10">
+        <div>
+          <h1 className="max-w-[580px] text-[34px] font-black leading-[1.02] tracking-tight text-ink min-[640px]:text-[30px] min-[768px]:text-[38px] min-[1024px]:text-[48px]">
+            Jasa Service <span className="text-brand">Kulkas,</span>
+            <br />
+            Freezer &amp; Chiller
+            <br />
+            Profesional
+          </h1>
+          <p className="mt-4 max-w-[500px] text-sm leading-6 text-muted min-[640px]:mt-3 min-[640px]:text-[10px] min-[640px]:leading-4 lg:text-sm lg:leading-6">
+            {homeContent.hero.description}
+          </p>
+          <div className="mt-5 flex flex-col sm:flex-row min-[640px]:mt-4">
+            <a
+              href={getWhatsappUrl(
+                "Halo Prima Cooler, saya butuh bantuan service peralatan pendingin.",
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 items-center justify-center gap-2 self-start rounded-md bg-whatsapp px-4 text-xs font-bold text-on-whatsapp shadow-sm hover:-translate-y-0.5 min-[640px]:h-9 min-[640px]:px-3 min-[640px]:text-[10px] lg:h-10 lg:px-4 lg:text-sm"
+              aria-label="Konsultasi layanan Prima Cooler melalui WhatsApp"
+            >
+              <WhatsappIcon />
+              Konsultasi via WhatsApp
+            </a>
+          </div>
+          <ul className="mt-5 grid max-w-[520px] grid-cols-2 gap-x-4 gap-y-2 text-[11px] text-muted min-[640px]:mt-4 min-[640px]:gap-x-2 min-[640px]:text-[9px] lg:gap-x-4 lg:text-[11px]">
+            {heroTrust.map((item, index) => (
+              <li key={item} className="flex items-start gap-2">
+                <span
+                  aria-hidden="true"
+                  className="mt-[-1px] grid size-5 shrink-0 place-items-center rounded border border-brand/20 bg-brand/10 text-[10px] font-bold text-brand min-[640px]:size-4"
+                >
+                  {["✓", "↗", "✓", "✓"][index]}
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="relative">
+          <div
+            className="absolute -right-8 -top-8 size-32 rounded-full border border-line"
+            aria-hidden="true"
+          />
+          <div className="relative aspect-[564/315] overflow-hidden rounded-lg border border-line shadow-md">
+            <Image
+              src={companyProfile}
+              alt="Teknisi dan workshop Prima Cooler"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              priority
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
