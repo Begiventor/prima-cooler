@@ -45,7 +45,7 @@ export function Footer() {
               </a>
             </li>
             <li>
-              <a className="hover:text-brand" href="#layanan">
+              <a className="hover:text-brand" href="/chiller">
                 Service Chiller
               </a>
             </li>

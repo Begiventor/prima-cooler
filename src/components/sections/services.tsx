@@ -3,12 +3,12 @@ import serviceKulkas from "@/assets/images/home/service-kulkas.png";
 import serviceFreezer from "@/assets/images/home/service-freezer.png";
 import serviceChiller from "@/assets/images/home/service-chiller.png";
 import { ServiceOrderLauncher } from "@/components/shared/service-order-dialog/launcher";
-import { getWhatsappUrl } from "@/lib/links";
 import { homeContent, services } from "@/modules/home/content";
 import {
   bookingComplaints,
   refrigeratorTypes,
 } from "@/modules/refrigerator/data";
+import { chillerIssues, chillerServices } from "@/modules/services/chiller";
 
 const images: Record<"kulkas" | "freezer" | "chiller", StaticImageData> = {
   kulkas: serviceKulkas,
@@ -27,6 +27,20 @@ const serviceOrderComplaints = bookingComplaints.map(({ slug, title }) => ({
   value: slug,
   label: title,
 }));
+const chillerOrderTypes = chillerServices.map(
+  ({ slug, title, image, imageAlt }) => ({
+    value: slug,
+    label: title,
+    image,
+    imageAlt,
+  }),
+);
+const chillerOrderComplaints = chillerIssues.map(({ title }) => ({
+  value: title,
+  label: title,
+}));
+const buttonClassName =
+  "mt-4 flex w-full h-10 items-center justify-center rounded-md bg-brand text-xs font-bold text-on-brand! hover:bg-brand-deep";
 
 export function Services() {
   return (
@@ -72,7 +86,7 @@ export function Services() {
                 {service.image === "kulkas" ? (
                   <ServiceOrderLauncher
                     label={`${service.title}, konsultasi melalui WhatsApp`}
-                    className="mt-4 flex h-10 items-center justify-center rounded-md bg-brand text-xs font-bold text-on-brand hover:bg-brand-deep p-0"
+                    className={buttonClassName}
                     complaints={serviceOrderComplaints}
                     serviceName="Kulkas"
                     types={serviceOrderTypes}
@@ -82,7 +96,7 @@ export function Services() {
                 ) : service.image === "freezer" ? (
                   <ServiceOrderLauncher
                     label={`${service.title}, konsultasi melalui WhatsApp`}
-                    className="mt-4 flex h-10 items-center justify-center rounded-md bg-brand text-xs font-bold text-on-brand hover:bg-brand-deep p-0"
+                    className={buttonClassName}
                     complaints={serviceOrderComplaints}
                     serviceName="Freezer"
                     types={serviceOrderTypes}
@@ -90,15 +104,15 @@ export function Services() {
                     Lihat Layanan
                   </ServiceOrderLauncher>
                 ) : (
-                  <a
-                    href={getWhatsappUrl(service.message)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 flex h-10 items-center justify-center rounded-md bg-brand text-xs font-bold text-on-brand hover:bg-brand-deep"
-                    aria-label={`${service.title}, konsultasi melalui WhatsApp`}
+                  <ServiceOrderLauncher
+                    label={`${service.title}, konsultasi melalui WhatsApp`}
+                    className={buttonClassName}
+                    complaints={chillerOrderComplaints}
+                    serviceName="Chiller"
+                    types={chillerOrderTypes}
                   >
                     Lihat Layanan
-                  </a>
+                  </ServiceOrderLauncher>
                 )}
               </div>
             </article>

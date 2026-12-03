@@ -19,20 +19,47 @@ describe("Services", () => {
     expect(screen.getAllByRole("img")).toHaveLength(services.length);
   });
 
-  it("links each service card to a prefilled WhatsApp consultation", () => {
+  it("opens Pesan Service Chiller dialog from homepage chiller card", async () => {
     render(<Services />);
 
-    for (const service of services.filter(
-      ({ image }) => image !== "kulkas" && image !== "freezer",
-    )) {
-      const link = screen.getByRole("link", {
-        name: `${service.title}, konsultasi melalui WhatsApp`,
-      });
-      const url = new URL(link.getAttribute("href") ?? "");
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "Service Chiller, konsultasi melalui WhatsApp",
+      }),
+    );
 
-      expect(url.hostname).toBe("wa.me");
-      expect(url.searchParams.get("text")).toBe(service.message);
+    const dialog = await screen.findByRole("dialog");
+    expect(
+      within(dialog).getByRole("heading", { name: "Pesan Service Chiller" }),
+    ).toBeInTheDocument();
+
+    fireEvent.click(
+      within(dialog).getByRole("button", { name: "Pilih jenis chiller" }),
+    );
+
+    fireEvent.click(
+      within(dialog).getByRole("button", { name: /Under Counter Chiller/ }),
+    );
+    fireEvent.click(
+      within(dialog).getByRole("button", { name: "Pilih keluhan" }),
+    );
+    fireEvent.click(
+      within(dialog).getByRole("button", { name: "Suhu Tidak Dingin" }),
+    );
+
+    const whatsappLink = within(dialog).getByRole("link", {
+      name: "Lanjut ke WhatsApp",
+    });
+    expect(whatsappLink).toHaveAttribute("aria-disabled", "false");
+    const href = whatsappLink.getAttribute("href");
+    expect(href).not.toBeNull();
+    if (!href) {
+      throw new Error("WhatsApp link must be generated from the selected data.");
     }
+
+    expect(new URL(href).searchParams.get("text")).toBe(
+      "Halo Prima Cooler, saya ingin service Under Counter Chiller. Keluhan: Suhu Tidak Dingin.",
+    );
   });
 
   it("opens Pesan Service Freezer dialog from homepage freezer card", async () => {

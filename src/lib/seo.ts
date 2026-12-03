@@ -9,6 +9,35 @@ export interface PageSeoMeta {
   ogImage?: string;
 }
 
+export function isConfiguredBusinessValue(value: string): boolean {
+  return value.trim().length > 0 && !/^\[[A-Z0-9_]+\]$/.test(value.trim());
+}
+
+export function createBreadcrumbJsonLd(
+  breadcrumbs: readonly { name: string; path: string }[],
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumbs.map((breadcrumb, index) => {
+      const itemUrl =
+        siteConfig.domain &&
+        new URL(breadcrumb.path, siteConfig.domain).toString();
+
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        name: breadcrumb.name,
+        ...(itemUrl ? { item: itemUrl } : {}),
+      };
+    }),
+  };
+}
+
+export function serializeJsonLd(value: Record<string, unknown>): string {
+  return JSON.stringify(value).replace(/</g, "\\u003c");
+}
+
 export function createPageMetadata({
   title,
   description,

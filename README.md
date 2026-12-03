@@ -50,6 +50,11 @@ Route detail layanan dapat ditambahkan di `src/app/(public)/layanan/[slug]/`.
 
 ## Data resmi
 
+Data kontak terpusat di `src/lib/config.ts`. Nomor WhatsApp resmi sudah
+dikonfirmasi dan disimpan dalam format internasional; ganti placeholder email,
+alamat, dan jam operasional hanya dengan nilai resmi. `domain` sengaja bernilai
+`null` sampai domain produksi dikonfirmasi; canonical URL tidak akan dibuat
+sebelum domain tersebut tersedia.
 Data kontak terpusat di `src/lib/config.ts`. Nomor WhatsApp dan email yang
 tercantum sudah dikonfirmasi; alamat dan jam operasional tetap berupa
 placeholder sampai tersedia data resmi. `domain` sengaja bernilai `null`
