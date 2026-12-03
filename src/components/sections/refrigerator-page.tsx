@@ -97,7 +97,7 @@ export function RefrigeratorPage() {
             >
               Kulkas
             </Link>
-            <Link href="#contact">Freezer</Link>
+            <Link href="/freezer">Freezer</Link>
             <Link href="#contact">Chiller</Link>
             <Link href="#contact">Kontak Kami</Link>
           </nav>
@@ -432,7 +432,7 @@ export function RefrigeratorPage() {
                 <Link href="#jenis-kulkas">Service Kulkas</Link>
               </li>
               <li>
-                <Link href="#contact">Service Freezer</Link>
+                <Link href="/freezer">Service Freezer</Link>
               </li>
               <li>
                 <Link href="#contact">Service Chiller</Link>
