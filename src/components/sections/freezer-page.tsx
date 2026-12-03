@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import freezerTechnician from "@/assets/images/freezer/teknisi-freezer.jpg";
 import { ServiceOrderLauncher } from "@/components/shared/service-order-dialog/launcher";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { Header, headerActionClassName } from "@/components/sections/header";
+import { WhatsappIcon as HeaderWhatsappIcon } from "@/components/sections/whatsapp-icon";
 import { siteConfig } from "@/lib/config";
-import { createGmailComposeUrl, createWhatsAppUrl } from "@/lib/contact-links";
+import { createGmailComposeUrl } from "@/lib/contact-links";
 import { bookingComplaints } from "@/modules/refrigerator/data";
 import {
   freezerComplaints,
@@ -26,9 +28,6 @@ const serviceOrderComplaints = bookingComplaints.map(({ slug, title }) => ({
   value: slug,
   label: title,
 }));
-const generalWhatsAppUrl = createWhatsAppUrl(
-  "Halo Prima Cooler, saya ingin konsultasi mengenai layanan service freezer.",
-);
 const emailComposeUrl = createGmailComposeUrl(
   "Konsultasi service freezer",
   "Halo Prima Cooler, saya ingin berkonsultasi mengenai layanan service freezer.",
@@ -102,56 +101,6 @@ function ComplaintIcon({ icon }: { icon: ComplaintIconName }) {
   );
 }
 
-function SiteHeader({ detail }: { detail: boolean }) {
-  return (
-    <header className={styles.header}>
-      <div className={`${styles.container} ${styles.headerInner}`}>
-        <Link
-          aria-label="Prima Cooler, ke beranda"
-          className={styles.logo}
-          href="/"
-        >
-          <Image
-            alt="Prima Cooler Teknik"
-            className={styles.brandLogo}
-            height={72}
-            priority
-            src="/images/kulkas/brand-logo.png"
-            width={200}
-          />
-        </Link>
-        <nav aria-label="Navigasi utama" className={styles.nav}>
-          <Link href="/">Beranda</Link>
-          <Link href="/kulkas">Kulkas</Link>
-          <Link
-            aria-current={detail ? undefined : "page"}
-            className={detail ? undefined : styles.navActive}
-            href="/freezer"
-          >
-            Freezer
-          </Link>
-          <Link href="#contact">Chiller</Link>
-          <Link href="#contact">Kontak Kami</Link>
-        </nav>
-        <div className={styles.headerActions}>
-          <ThemeToggle />
-          <ServiceOrderLauncher
-            href={generalWhatsAppUrl}
-            label={`Hubungi Prima Cooler via WhatsApp di ${siteConfig.contact.whatsappDisplay}`}
-            className={styles.headerWhatsApp}
-            complaints={serviceOrderComplaints}
-            serviceName="Freezer"
-            types={serviceOrderTypes}
-          >
-            <WhatsAppIcon />
-            <span>{siteConfig.contact.whatsappDisplay}</span>
-          </ServiceOrderLauncher>
-        </div>
-      </div>
-    </header>
-  );
-}
-
 function SiteFooter() {
   return (
     <footer className={styles.footer} id="contact">
@@ -211,7 +160,6 @@ function SiteFooter() {
           <h2>Hubungi Kami</h2>
           <span>WHATSAPP</span>
           <ServiceOrderLauncher
-            href={generalWhatsAppUrl}
             label="Hubungi Prima Cooler via WhatsApp"
             complaints={serviceOrderComplaints}
             serviceName="Freezer"
@@ -274,7 +222,6 @@ function Hero({ service }: { service?: FreezerService }) {
             <p>{description}</p>
             <div className={styles.heroActions}>
               <ServiceOrderLauncher
-                href={generalWhatsAppUrl}
                 label={`Konsultasi ${service?.title ?? "service freezer"} via WhatsApp`}
                 className={styles.primaryButton}
                 complaints={serviceOrderComplaints}
@@ -334,7 +281,7 @@ function Hero({ service }: { service?: FreezerService }) {
               height={400}
               priority
               sizes="(max-width: 760px) 100vw, 50vw"
-              src="/images/freezer/teknisi-freezer.jpg"
+              src={freezerTechnician}
               width={593}
             />
           </div>
@@ -377,7 +324,6 @@ function ServiceTypes() {
                   ))}
                 </ul>
                 <ServiceOrderLauncher
-                  href={createWhatsAppUrl(service.whatsappMessage)}
                   initialType={service.slug}
                   label={`Lihat layanan ${service.title}`}
                   className={`${styles.cardButton} freezerCardButton`}
@@ -521,7 +467,6 @@ function CallToAction() {
           </p>
           <div className={styles.ctaActions}>
             <ServiceOrderLauncher
-              href={generalWhatsAppUrl}
               label="Konsultasi service freezer via WhatsApp"
               className={styles.bookingButton}
               complaints={serviceOrderComplaints}
@@ -569,7 +514,6 @@ function FreezerDetail({ service }: { service: FreezerService }) {
         </ul>
         <div className="freezerDetailActions">
           <ServiceOrderLauncher
-            href={createWhatsAppUrl(service.whatsappMessage)}
             label={`Konsultasi service ${service.title} via WhatsApp`}
             className={styles.primaryButton}
             complaints={serviceOrderComplaints}
@@ -590,11 +534,23 @@ function FreezerDetail({ service }: { service: FreezerService }) {
 }
 
 export function FreezerPage({ service }: FreezerPageProps) {
-  const isDetail = Boolean(service);
-
   return (
     <div className={styles.page}>
-      <SiteHeader detail={isDetail} />
+      <Header
+        activePage="freezer"
+        action={
+          <ServiceOrderLauncher
+            label={`Hubungi Prima Cooler via WhatsApp di ${siteConfig.contact.whatsappDisplay}`}
+            className={headerActionClassName}
+            complaints={serviceOrderComplaints}
+            serviceName="Freezer"
+            types={serviceOrderTypes}
+          >
+            <HeaderWhatsappIcon className="size-3.5 shrink-0" />
+            <span>{siteConfig.contact.whatsappDisplay}</span>
+          </ServiceOrderLauncher>
+        }
+      />
       <main>
         <Hero service={service} />
         {service ? (

@@ -7,7 +7,7 @@ import { WhatsappIcon } from "@/components/sections/whatsapp-icon";
 export function Hero() {
   return (
     <section id="beranda" className="hero-surface overflow-hidden">
-      <div className="mx-auto grid max-w-[1120px] items-center gap-8 px-4 py-8 sm:px-6 sm:py-12 min-[640px]:min-h-[360px] min-[640px]:grid-cols-[1.02fr_.98fr] min-[640px]:gap-4 min-[640px]:py-8 lg:min-h-0 lg:gap-8 lg:px-8 lg:py-10">
+      <div className="home-hero-content mx-auto grid max-w-[1280px] items-center gap-8 px-4 py-8 sm:px-6 sm:py-12 lg:px-8 min-[761px]:min-h-[595px] min-[761px]:grid-cols-[minmax(0,1fr)_minmax(350px,.95fr)] min-[761px]:gap-[45px] min-[761px]:px-8 min-[1081px]:grid-cols-[minmax(0,1fr)_minmax(420px,.95fr)] min-[1081px]:gap-[clamp(48px,7vw,105px)]">
         <div>
           <h1 className="max-w-[580px] text-[34px] font-black leading-[1.02] tracking-tight text-ink min-[640px]:text-[30px] min-[768px]:text-[38px] min-[1024px]:text-[48px]">
             Jasa Service <span className="text-brand">Kulkas,</span>
@@ -26,7 +26,7 @@ export function Hero() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center justify-center gap-2 self-start rounded-md bg-whatsapp px-4 text-xs font-bold text-on-whatsapp shadow-sm hover:-translate-y-0.5 min-[640px]:h-9 min-[640px]:px-3 min-[640px]:text-[10px] lg:h-10 lg:px-4 lg:text-sm"
+              className="inline-flex h-10 items-center justify-center gap-2 self-start rounded-md bg-brand-green px-4 text-xs font-bold text-on-whatsapp shadow-sm hover:-translate-y-0.5 min-[640px]:h-9 min-[640px]:px-3 min-[640px]:text-[10px] lg:h-10 lg:px-4 lg:text-sm"
               aria-label="Konsultasi layanan Prima Cooler melalui WhatsApp"
             >
               <WhatsappIcon />
@@ -47,12 +47,12 @@ export function Hero() {
             ))}
           </ul>
         </div>
-        <div className="relative">
+        <div className="relative rounded-[18px] border border-line bg-surface p-[9px] shadow-md min-[761px]:rounded-3xl min-[761px]:p-[15px]">
           <div
             className="absolute -right-8 -top-8 size-32 rounded-full border border-line"
             aria-hidden="true"
           />
-          <div className="relative aspect-[564/315] overflow-hidden rounded-lg border border-line shadow-md">
+          <div className="relative aspect-[528/384] overflow-hidden rounded-[11px] min-[761px]:rounded-[13px]">
             <Image
               src={companyProfile}
               alt="Teknisi dan workshop Prima Cooler"

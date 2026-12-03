@@ -6,7 +6,7 @@ export function Testimonials() {
   return (
     <section
       id="testimoni"
-      className="bg-surface py-10 sm:py-12 md:py-16 lg:py-32"
+      className="bg-surface py-10 sm:py-12 md:py-16 lg:pt-20 lg:pb-8"
     >
       <div className="mx-auto max-w-[1120px] px-4 sm:px-6 lg:px-8">
         <header className="text-center">
@@ -21,9 +21,18 @@ export function Testimonials() {
           {testimonials.map((testimonial) => (
             <figure
               key={testimonial.name}
-              className="min-h-48 rounded-md border border-line bg-surface-strong p-5 md:p-6"
+              className="flex min-h-52 flex-col rounded-xl border border-line bg-brand-soft p-5 shadow-sm md:p-6"
             >
-              <div className="flex items-center gap-3">
+              <div
+                className="text-sm tracking-wide text-gold"
+                aria-label="5 bintang"
+              >
+                ★★★★★
+              </div>
+              <blockquote className="mt-3 flex-1 text-xs leading-6 text-muted">
+                “{testimonial.quote}”
+              </blockquote>
+              <figcaption className="mt-4 flex items-center gap-3 border-t border-line pt-3">
                 <span
                   className="grid size-11 place-items-center rounded-full bg-surface font-black text-brand"
                   aria-hidden="true"
@@ -33,19 +42,10 @@ export function Testimonials() {
                     .map((part) => part[0])
                     .join("")}
                 </span>
-                <figcaption className="text-xs font-black text-ink">
+                <span className="text-xs font-black text-ink">
                   {testimonial.name}
-                </figcaption>
-              </div>
-              <div
-                className="mt-4 text-sm tracking-wide text-gold"
-                aria-label="5 bintang"
-              >
-                ★★★★★
-              </div>
-              <blockquote className="mt-3 text-xs leading-6 text-muted">
-                “{testimonial.quote}”
-              </blockquote>
+                </span>
+              </figcaption>
             </figure>
           ))}
         </div>
@@ -74,7 +74,7 @@ export function Testimonials() {
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex h-11 items-center gap-2 rounded-md bg-whatsapp px-5 text-sm font-bold text-on-whatsapp hover:-translate-y-0.5"
+            className="mt-4 inline-flex h-11 items-center gap-2 rounded-md bg-brand-green px-5 text-sm font-bold text-on-whatsapp hover:-translate-y-0.5"
           >
             <WhatsappIcon className="size-4" />
             {homeContent.testimonials.cta}

@@ -34,6 +34,17 @@ describe("Header", () => {
     expect(whatsappLink.querySelector("svg")).not.toBeNull();
   });
 
+  it("navigates the homepage Freezer item directly to /freezer", () => {
+    render(<Header />);
+
+    const navigation = screen.getByRole("navigation", {
+      name: "Navigasi utama",
+    });
+    expect(
+      within(navigation).getByRole("link", { name: "Freezer" }),
+    ).toHaveAttribute("href", "/freezer");
+  });
+
   it("provides light and dark brand logo variants", () => {
     const { container } = render(<Header />);
 

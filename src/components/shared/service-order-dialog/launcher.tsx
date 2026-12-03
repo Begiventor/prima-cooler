@@ -10,7 +10,6 @@ const LazyServiceOrderDialog = dynamic(
 );
 
 interface ServiceOrderLauncherProps {
-  href: string;
   label: string;
   serviceName: string;
   types: readonly ServiceOrderOption[];
@@ -22,7 +21,6 @@ interface ServiceOrderLauncherProps {
 }
 
 export function ServiceOrderLauncher({
-  href,
   label,
   serviceName,
   types,
@@ -36,19 +34,14 @@ export function ServiceOrderLauncher({
 
   return (
     <>
-      <a
+      <button
         aria-label={label}
-        className={className}
-        href={href}
-        onClick={(event) => {
-          event.preventDefault();
-          setIsOpen(true);
-        }}
-        rel="noopener noreferrer"
-        target="_blank"
+        className={`serviceOrderTrigger ${className ?? ""}`}
+        onClick={() => setIsOpen(true)}
+        type="button"
       >
         {children ?? label}
-      </a>
+      </button>
       {isOpen ? (
         <LazyServiceOrderDialog
           complaints={complaints}

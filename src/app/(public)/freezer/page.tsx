@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import freezerTechnician from "@/assets/images/freezer/teknisi-freezer.jpg";
 import { FreezerPage } from "@/components/sections/freezer-page";
 import { siteConfig } from "@/lib/config";
 import { createPageMetadata } from "@/lib/seo";
@@ -19,7 +20,7 @@ export const metadata: Metadata = createPageMetadata({
     "service freezer upright",
     "service freezer showcase",
   ],
-  ogImage: "/images/freezer/teknisi-freezer.jpg",
+  ogImage: freezerTechnician.src,
 });
 
 function createStructuredData() {

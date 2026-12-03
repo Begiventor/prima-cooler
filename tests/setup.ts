@@ -29,7 +29,24 @@ vi.mock("next/image", async () => {
   return { default: MockNextImage };
 });
 
+Object.defineProperty(HTMLDialogElement.prototype, "showModal", {
+  configurable: true,
+  value(this: HTMLDialogElement) {
+    this.setAttribute("open", "");
+  },
+});
+
+Object.defineProperty(HTMLDialogElement.prototype, "close", {
+  configurable: true,
+  value(this: HTMLDialogElement) {
+    this.removeAttribute("open");
+    this.dispatchEvent(new Event("close", { bubbles: true }));
+  },
+});
+
 afterEach(() => {
   cleanup();
   document.documentElement.classList.remove("dark");
+  document.documentElement.removeAttribute("data-theme");
+  window.localStorage.clear();
 });
