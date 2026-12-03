@@ -15,8 +15,15 @@ Perintah validasi yang tersedia:
 ```bash
 npm run typecheck
 npm run lint
+npm run test
 npm run format:check
 npm run build
+```
+
+Jalankan tes komponen tertentu dengan:
+
+```bash
+npm run test -- src/tests/components/service-order-dialog.test.tsx
 ```
 
 ## Struktur sumber
@@ -24,7 +31,8 @@ npm run build
 ```text
 src/
 ├── app/                 # Routing, layouts, metadata, dan route handlers
-│   └── (public)/        # Halaman publik; route baru tidak menampilkan group ini di URL
+│   └── (public)/        # Halaman publik; route group tidak tampil pada URL
+│       └── kulkas/      # Landing page service kulkas di /kulkas
 ├── assets/              # Aset sumber yang diimpor oleh kode
 ├── components/
 │   ├── sections/        # Komponen per bagian halaman

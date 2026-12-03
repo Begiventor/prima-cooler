@@ -6,6 +6,11 @@ const buildDate = new Date();
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const domain = siteConfig.domain;
+import { freezerServices } from "@/modules/freezer/data";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const domain = siteConfig.domain;
+
   if (!domain) {
     return [];
   }
@@ -25,4 +30,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly",
     priority,
   }));
+  const publicPages: MetadataRoute.Sitemap = [
+    {
+      url: new URL("/", domain).toString(),
+      changeFrequency: "monthly",
+      priority: 1,
+    },
+    {
+      url: new URL("/kulkas", domain).toString(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: new URL("/freezer", domain).toString(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+  ];
+
+  return [
+    ...publicPages,
+    ...freezerServices.map((service) => ({
+      url: new URL(`/layanan/${service.slug}`, domain).toString(),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  ];
 }
