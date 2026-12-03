@@ -7,7 +7,7 @@ export function ServiceArea() {
   return (
     <section
       id="area"
-      className="bg-area py-10 text-on-area sm:py-12 md:py-16 lg:py-24"
+      className="bg-brand-teal py-10 text-on-area sm:py-12 md:py-16 lg:py-24"
     >
       <div className="mx-auto grid max-w-[1120px] items-center gap-7 px-4 sm:px-6 lg:grid-cols-2 lg:gap-10 lg:px-8">
         <div>

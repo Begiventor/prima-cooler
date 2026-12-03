@@ -105,7 +105,7 @@ export function WhyCta() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex h-11 items-center justify-center gap-2 rounded-md bg-whatsapp px-5 text-sm font-black text-on-whatsapp hover:-translate-y-0.5"
+              className="mt-5 inline-flex h-11 items-center justify-center gap-2 rounded-md bg-brand-green px-5 text-sm font-black text-on-whatsapp hover:-translate-y-0.5"
             >
               <WhatsappIcon className="size-4" />
               {homeContent.why.ctaButton}

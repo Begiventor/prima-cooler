@@ -1,8 +1,16 @@
+import avatarBambang from "@/assets/images/refrigerator/avatar-bambang.png";
+import avatarDewi from "@/assets/images/refrigerator/avatar-dewi.png";
+import avatarRian from "@/assets/images/refrigerator/avatar-rian.png";
+import kulkasInverter from "@/assets/images/refrigerator/kulkas-inverter.jpg";
+import kulkasSatuPintu from "@/assets/images/refrigerator/kulkas-1-pintu.jpg";
+import kulkasSideBySide from "@/assets/images/refrigerator/kulkas-side-by-side.jpg";
+import kulkasDuaPintu from "@/assets/images/refrigerator/kulkas-2-pintu.jpg";
+
 export const refrigeratorTypes = [
   {
     slug: "satu-pintu",
     title: "Kulkas 1 Pintu",
-    image: "/images/kulkas/kulkas-1-pintu.jpg",
+    image: kulkasSatuPintu.src,
     description:
       "Perbaikan model standar dan tipe lama untuk kebutuhan rumah tangga.",
     benefits: ["Tidak Dingin", "Es Menumpuk"],
@@ -11,7 +19,7 @@ export const refrigeratorTypes = [
   {
     slug: "dua-pintu",
     title: "Kulkas 2 Pintu",
-    image: "/images/kulkas/kulkas-2-pintu.jpg",
+    image: kulkasDuaPintu.src,
     description:
       "Layanan perbaikan sistem No-Frost dan fan motor kulkas 2 pintu.",
     benefits: ["Bunyi Tidak Normal", "Timer Rusak"],
@@ -20,7 +28,7 @@ export const refrigeratorTypes = [
   {
     slug: "side-by-side",
     title: "Side by Side",
-    image: "/images/kulkas/kulkas-side-by-side.jpg",
+    image: kulkasSideBySide.src,
     description: "Penanganan khusus untuk kulkas premium berkapasitas besar.",
     benefits: ["Ice Maker Mati", "Error Digital Panel"],
     imageAlt: "Kulkas side by side terpasang di dapur modern",
@@ -28,7 +36,7 @@ export const refrigeratorTypes = [
   {
     slug: "inverter",
     title: "Kulkas Inverter",
-    image: "/images/kulkas/kulkas-inverter.jpg",
+    image: kulkasInverter.src,
     description:
       "Teknisi ahli modul PCB dan kompresor inverter yang hemat energi.",
     benefits: ["Kerusakan PCB", "Sensor Bermasalah"],
@@ -137,21 +145,21 @@ export const testimonials = [
       "Kulkas inverter saya mati total, panggil Prima Cooler teknisinya langsung paham. Ganti modul asli dan sekarang dingin lagi. Mantap!",
     name: "Rian Hidayat",
     location: "Jakarta Selatan",
-    avatar: "/images/kulkas/avatar-rian.png",
+    avatar: avatarRian.src,
   },
   {
     quote:
       "Service kulkas 2 pintu paling sat-set. Pagi telepon, siang datang, sore sudah bisa buat es batu lagi. Biayanya juga transparan.",
     name: "Dewi Sartika",
     location: "Tangerang Selatan",
-    avatar: "/images/kulkas/avatar-dewi.png",
+    avatar: avatarDewi.src,
   },
   {
     quote:
       "Sangat direkomendasikan untuk service kulkas side-by-side. Teknisi sangat profesional, peralatan lengkap, dan jujur soal harga.",
     name: "Bambang S.",
     location: "Depok",
-    avatar: "/images/kulkas/avatar-bambang.png",
+    avatar: avatarBambang.src,
   },
 ] as const;
 

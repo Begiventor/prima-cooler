@@ -2,14 +2,31 @@ import Image, { type StaticImageData } from "next/image";
 import serviceKulkas from "@/assets/images/home/service-kulkas.png";
 import serviceFreezer from "@/assets/images/home/service-freezer.png";
 import serviceChiller from "@/assets/images/home/service-chiller.png";
+import { ServiceOrderLauncher } from "@/components/shared/service-order-dialog/launcher";
 import { getWhatsappUrl } from "@/lib/links";
 import { homeContent, services } from "@/modules/home/content";
+import {
+  bookingComplaints,
+  refrigeratorTypes,
+} from "@/modules/refrigerator/data";
 
 const images: Record<"kulkas" | "freezer" | "chiller", StaticImageData> = {
   kulkas: serviceKulkas,
   freezer: serviceFreezer,
   chiller: serviceChiller,
 };
+const serviceOrderTypes = refrigeratorTypes.map(
+  ({ slug, title, image, imageAlt }) => ({
+    value: slug,
+    label: title,
+    image,
+    imageAlt,
+  }),
+);
+const serviceOrderComplaints = bookingComplaints.map(({ slug, title }) => ({
+  value: slug,
+  label: title,
+}));
 
 export function Services() {
   return (
@@ -52,15 +69,37 @@ export function Services() {
                 <p className="mt-3 min-h-14 text-xs leading-6 text-muted">
                   {service.description}
                 </p>
-                <a
-                  href={getWhatsappUrl(service.message)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 flex h-10 items-center justify-center rounded-md bg-brand text-xs font-bold text-on-brand hover:bg-brand-deep"
-                  aria-label={`${service.title}, konsultasi melalui WhatsApp`}
-                >
-                  Lihat Layanan
-                </a>
+                {service.image === "kulkas" ? (
+                  <ServiceOrderLauncher
+                    label={`${service.title}, konsultasi melalui WhatsApp`}
+                    className="mt-4 flex h-10 items-center justify-center rounded-md bg-brand text-xs font-bold text-on-brand hover:bg-brand-deep p-0"
+                    complaints={serviceOrderComplaints}
+                    serviceName="Kulkas"
+                    types={serviceOrderTypes}
+                  >
+                    Lihat Layanan
+                  </ServiceOrderLauncher>
+                ) : service.image === "freezer" ? (
+                  <ServiceOrderLauncher
+                    label={`${service.title}, konsultasi melalui WhatsApp`}
+                    className="mt-4 flex h-10 items-center justify-center rounded-md bg-brand text-xs font-bold text-on-brand hover:bg-brand-deep p-0"
+                    complaints={serviceOrderComplaints}
+                    serviceName="Freezer"
+                    types={serviceOrderTypes}
+                  >
+                    Lihat Layanan
+                  </ServiceOrderLauncher>
+                ) : (
+                  <a
+                    href={getWhatsappUrl(service.message)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 flex h-10 items-center justify-center rounded-md bg-brand text-xs font-bold text-on-brand hover:bg-brand-deep"
+                    aria-label={`${service.title}, konsultasi melalui WhatsApp`}
+                  >
+                    Lihat Layanan
+                  </a>
+                )}
               </div>
             </article>
           ))}

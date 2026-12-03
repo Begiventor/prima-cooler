@@ -44,7 +44,7 @@
   --line: #dbe6ee;
   --brand: #087f9b;
   --brand-deep: #123e68;
-  --whatsapp: #137a45;
+  --whatsapp: #16c568;
   --area: #087f93;
   --on-brand: #ffffff;
   --on-area: #ffffff;
@@ -65,6 +65,7 @@
 
 .dark {
   color-scheme: dark;
+  --color-brand-teal: #07586d;
   --ink: #edf7fb;
   --muted: #b3c4d2;
   --surface: #0b1a2b;
@@ -72,7 +73,7 @@
   --line: #294158;
   --brand: #62c7d8;
   --brand-deep: #9edce6;
-  --whatsapp: #137a45;
+  --whatsapp: #16c568;
   --area: #07586d;
   --on-brand: #0b1a2b;
   --on-area: #ffffff;
@@ -94,11 +95,39 @@
   background: var(--hero-background);
 }
 
+@media (min-width: 761px) {
+  .home-hero-content {
+    padding-block: 94px 108px;
+  }
+}
+
 .logo-light {
   display: block;
 }
 
 .logo-dark {
+  display: none;
+}
+
+.theme-toggle-icon {
+  fill: none;
+  height: 18px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  width: 18px;
+}
+
+.theme-toggle-sun {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-toggle-sun {
+  display: block;
+}
+
+html[data-theme="dark"] .theme-toggle-moon {
   display: none;
 }
 

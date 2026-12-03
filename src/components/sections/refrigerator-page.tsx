@@ -1,7 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import brandLogo from "@/assets/images/refrigerator/brand-logo.png";
+import kulkasBanner from "@/assets/images/refrigerator/kulkas-banner-desktop.png";
+import refrigeratorTechnician from "@/assets/images/refrigerator/teknisi-kulkas.jpg";
 import { siteConfig } from "@/lib/config";
-import { createGmailComposeUrl, createWhatsAppUrl } from "@/lib/contact-links";
+import { createGmailComposeUrl } from "@/lib/contact-links";
 import { ServiceOrderLauncher } from "@/components/shared/service-order-dialog/launcher";
 import {
   approvedServiceBenefits,
@@ -11,12 +14,10 @@ import {
   serviceSteps,
   testimonials,
 } from "@/modules/refrigerator/data";
-import { ThemeToggle } from "../ui/theme-toggle";
+import { Header, headerActionClassName } from "@/components/sections/header";
+import { WhatsappIcon as HeaderWhatsappIcon } from "@/components/sections/whatsapp-icon";
 import { styles } from "./refrigerator-page.styles";
 
-const generalWhatsAppUrl = createWhatsAppUrl(
-  "Halo Prima Cooler, saya ingin konsultasi mengenai layanan service kulkas.",
-);
 const emailComposeUrl = createGmailComposeUrl(
   "Konsultasi service kulkas",
   "Halo Prima Cooler, saya ingin berkonsultasi mengenai layanan service kulkas.",
@@ -72,51 +73,21 @@ function ComplaintIcon({ icon }: { icon: string }) {
 export function RefrigeratorPage() {
   return (
     <div className={styles.page}>
-      <header className={styles.header}>
-        <div className={`${styles.container} ${styles.headerInner}`}>
-          <Link
-            aria-label="Prima Cooler, ke beranda"
-            className={styles.logo}
-            href="/"
+      <Header
+        activePage="kulkas"
+        action={
+          <ServiceOrderLauncher
+            label={`Hubungi Prima Cooler via WhatsApp di ${siteConfig.contact.whatsappDisplay}`}
+            className={headerActionClassName}
+            complaints={serviceOrderComplaints}
+            serviceName="Kulkas"
+            types={serviceOrderTypes}
           >
-            <Image
-              alt="Prima Cooler Teknik"
-              className={styles.brandLogo}
-              height={72}
-              priority
-              src="/images/kulkas/brand-logo.png"
-              width={200}
-            />
-          </Link>
-          <nav aria-label="Navigasi utama" className={styles.nav}>
-            <Link href="/">Beranda</Link>
-            <Link
-              aria-current="page"
-              className={styles.navActive}
-              href="/kulkas"
-            >
-              Kulkas
-            </Link>
-            <Link href="/freezer">Freezer</Link>
-            <Link href="#contact">Chiller</Link>
-            <Link href="#contact">Kontak Kami</Link>
-          </nav>
-          <div className={styles.headerActions}>
-            <ThemeToggle />
-            <ServiceOrderLauncher
-              href={generalWhatsAppUrl}
-              label={`Hubungi Prima Cooler via WhatsApp di ${siteConfig.contact.whatsappDisplay}`}
-              className={styles.headerWhatsApp}
-              complaints={serviceOrderComplaints}
-              serviceName="Kulkas"
-              types={serviceOrderTypes}
-            >
-              <WhatsAppIcon />
-              <span>{siteConfig.contact.whatsappDisplay}</span>
-            </ServiceOrderLauncher>
-          </div>
-        </div>
-      </header>
+            <HeaderWhatsappIcon className="size-3.5 shrink-0" />
+            <span>{siteConfig.contact.whatsappDisplay}</span>
+          </ServiceOrderLauncher>
+        }
+      />
 
       <main>
         <section aria-labelledby="page-title" className={styles.hero}>
@@ -138,7 +109,6 @@ export function RefrigeratorPage() {
                 </p>
                 <div className={styles.heroActions}>
                   <ServiceOrderLauncher
-                    href={generalWhatsAppUrl}
                     label="Hubungi Prima Cooler via WhatsApp untuk service kulkas"
                     className={styles.primaryButton}
                     complaints={serviceOrderComplaints}
@@ -148,7 +118,11 @@ export function RefrigeratorPage() {
                     <WhatsAppIcon />
                     Hubungi via WhatsApp
                   </ServiceOrderLauncher>
-                  <Link className={styles.secondaryButton} href="#jenis-kulkas">
+                  <Link
+                    href="#jenis-kulkas"
+                    aria-label="Lihat layanan service kulkas"
+                    className={styles.secondaryButton}
+                  >
                     Lihat Layanan
                   </Link>
                 </div>
@@ -191,7 +165,7 @@ export function RefrigeratorPage() {
                   height={367}
                   priority
                   sizes="(max-width: 760px) 100vw, 50vw"
-                  src="/images/kulkas/teknisi-kulkas.jpg"
+                  src={refrigeratorTechnician}
                   width={550}
                 />
               </div>
@@ -230,17 +204,17 @@ export function RefrigeratorPage() {
                       ))}
                     </ul>
                     <div className={styles.cardActions}>
-                      <Link
-                        aria-label={`Lihat layanan ${type.title}`}
+                      <ServiceOrderLauncher
+                        initialType={type.slug}
+                        label={`Lihat layanan ${type.title}`}
                         className={styles.cardSecondaryButton}
-                        href="#keluhan-kulkas"
+                        complaints={serviceOrderComplaints}
+                        serviceName="Kulkas"
+                        types={serviceOrderTypes}
                       >
                         Lihat Layanan
-                      </Link>
+                      </ServiceOrderLauncher>
                       <ServiceOrderLauncher
-                        href={createWhatsAppUrl(
-                          `Halo Prima Cooler, saya ingin service ${type.title}.`,
-                        )}
                         initialType={type.slug}
                         label={`Pesan service ${type.title} via WhatsApp`}
                         className={styles.cardButton}
@@ -378,7 +352,6 @@ export function RefrigeratorPage() {
               </p>
               <div className={styles.ctaActions}>
                 <ServiceOrderLauncher
-                  href={generalWhatsAppUrl}
                   label="Konsultasi service kulkas via WhatsApp"
                   className={styles.bookingButton}
                   complaints={serviceOrderComplaints}
@@ -396,7 +369,7 @@ export function RefrigeratorPage() {
               height={303}
               loading="lazy"
               sizes="(max-width: 760px) 80vw, 300px"
-              src="/images/kulkas/kulkas-banner-desktop.png"
+              src={kulkasBanner}
               width={301}
             />
           </div>
@@ -416,7 +389,7 @@ export function RefrigeratorPage() {
                 className={styles.brandLogo}
                 height={72}
                 loading="lazy"
-                src="/images/kulkas/brand-logo.png"
+                src={brandLogo}
                 width={200}
               />
             </Link>
@@ -460,7 +433,6 @@ export function RefrigeratorPage() {
             <h2>Hubungi Kami</h2>
             <span>WHATSAPP</span>
             <ServiceOrderLauncher
-              href={generalWhatsAppUrl}
               label="Hubungi Prima Cooler via WhatsApp"
               complaints={serviceOrderComplaints}
               serviceName="Kulkas"

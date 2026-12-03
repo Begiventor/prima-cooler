@@ -17,6 +17,7 @@ interface ChillerDetailPageProps {
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import freezerTechnician from "@/assets/images/freezer/teknisi-freezer.jpg";
 import { FreezerPage } from "@/components/sections/freezer-page";
 import { siteConfig } from "@/lib/config";
 import { createPageMetadata } from "@/lib/seo";
@@ -95,7 +96,7 @@ export async function generateMetadata({
       "service freezer Jabodetabek",
       "jasa service freezer",
     ],
-    ogImage: "/images/freezer/teknisi-freezer.jpg",
+    ogImage: freezerTechnician.src,
   });
 }
 

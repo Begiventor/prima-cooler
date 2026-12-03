@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import refrigeratorTechnician from "@/assets/images/refrigerator/teknisi-kulkas.jpg";
 import { RefrigeratorPage } from "@/components/sections/refrigerator-page";
 import { siteConfig } from "@/lib/config";
 import { createPageMetadata } from "@/lib/seo";
@@ -18,7 +19,7 @@ export const metadata: Metadata = createPageMetadata({
     "service kulkas side by side",
     "service kulkas inverter",
   ],
-  ogImage: "/images/kulkas/teknisi-kulkas.jpg",
+  ogImage: refrigeratorTechnician.src,
 });
 
 function createStructuredData() {

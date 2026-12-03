@@ -1,3 +1,8 @@
+import freezerBoxMini from "@/assets/images/freezer/freezer-box-mini.jpg";
+import freezerChestCard from "@/assets/images/freezer/freezer-chest-card.jpg";
+import freezerChestCta from "@/assets/images/freezer/freezer-chest-cta.jpg";
+import freezerShowcase from "@/assets/images/freezer/freezer-showcase.jpg";
+import freezerUpright from "@/assets/images/freezer/freezer-upright.jpg";
 import type { ServiceItem } from "@/types/services";
 
 type FreezerServiceData = ServiceItem & {
@@ -9,7 +14,7 @@ export const freezerServices = [
   {
     slug: "service-freezer-chest",
     title: "Freezer Chest",
-    image: "/images/freezer/freezer-chest-card.jpg",
+    image: freezerChestCard.src,
     imageAlt: "Freezer chest putih dengan tutup terbuka",
     summary:
       "Freezer bertutup atas dengan ruang penyimpanan horizontal untuk berbagai kebutuhan.",
@@ -22,7 +27,7 @@ export const freezerServices = [
   {
     slug: "service-freezer-upright",
     title: "Freezer Upright",
-    image: "/images/freezer/freezer-upright.jpg",
+    image: freezerUpright.src,
     imageAlt: "Freezer upright berdiri dengan beberapa rak",
     summary: "Freezer dengan bentuk tegak dan ruang penyimpanan bertingkat.",
     seoDescription:
@@ -34,7 +39,7 @@ export const freezerServices = [
   {
     slug: "service-freezer-showcase",
     title: "Freezer Showcase",
-    image: "/images/freezer/freezer-showcase.jpg",
+    image: freezerShowcase.src,
     imageAlt:
       "Freezer showcase pintu kaca dengan pencahayaan untuk display produk",
     summary:
@@ -48,7 +53,7 @@ export const freezerServices = [
   {
     slug: "service-freezer-box-mini",
     title: "Freezer Box Mini",
-    image: "/images/freezer/freezer-box-mini.jpg",
+    image: freezerBoxMini.src,
     imageAlt: "Freezer box mini berwarna putih berukuran ringkas",
     summary:
       "Freezer berukuran ringkas untuk kebutuhan penyimpanan dengan ruang terbatas.",
@@ -64,7 +69,7 @@ export type FreezerService = (typeof freezerServices)[number];
 export type FreezerSlug = FreezerService["slug"];
 
 export const freezerCallToActionImage = {
-  src: "/images/freezer/freezer-chest-cta.jpg",
+  src: freezerChestCta.src,
   alt: "Freezer chest putih dengan tutup terbuka",
 } as const;
 

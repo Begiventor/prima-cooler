@@ -104,21 +104,6 @@ html[data-theme="dark"] .page {
   gap: 12px;
 }
 
-.themeToggle {
-  align-items: center;
-  background: var(--page-soft);
-  border: 1px solid var(--page-border);
-  border-radius: 50%;
-  color: var(--page-muted);
-  cursor: pointer;
-  display: inline-flex;
-  height: 40px;
-  justify-content: center;
-  padding: 0;
-  width: 40px;
-}
-
-.themeToggle svg,
 .dialogClose svg {
   fill: none;
   height: 18px;
@@ -127,18 +112,6 @@ html[data-theme="dark"] .page {
   stroke-linejoin: round;
   stroke-width: 1.8;
   width: 18px;
-}
-
-.sunIcon {
-  display: none;
-}
-
-html[data-theme="dark"] .themeToggle .sunIcon {
-  display: block;
-}
-
-html[data-theme="dark"] .themeToggle .moonIcon {
-  display: none;
 }
 
 .headerWhatsApp,
@@ -1162,6 +1135,10 @@ html[data-theme="dark"] .footerBottom {
   width: 100%;
 }
 
+.serviceOrderTrigger {
+  cursor: pointer;
+}
+
 .serviceOrderDialog::backdrop {
   background: rgb(16 35 63 / 38%);
 }
@@ -1263,7 +1240,7 @@ body:has(.serviceOrderDialog[open]) {
 
 .serviceOrderWhatsApp {
   align-items: center;
-  background: #16803c;
+  background: var(--page-green);
   border-radius: 12px;
   color: #ffffff;
   display: flex;
@@ -1276,7 +1253,7 @@ body:has(.serviceOrderDialog[open]) {
 }
 
 .serviceOrderWhatsApp:hover {
-  background: #116c32;
+  background: #0bb65a;
 }
 
 .serviceOrderWhatsApp[aria-disabled="true"] {
@@ -1714,11 +1691,6 @@ body:has(.serviceOrderDialog[open]) {
   .headerWhatsApp .whatsappIcon {
     height: 19px;
     width: 19px;
-  }
-
-  .themeToggle {
-    height: 38px;
-    width: 38px;
   }
 
   .heroActions {
