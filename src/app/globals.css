@@ -8,6 +8,13 @@
   --color-brand-gray-200: #e5e7eb;
   --color-brand-gray-700: #374151;
   --color-brand-gray-900: #111827;
+  --color-brand-navy: #10233f;
+  --color-brand-muted: #64748b;
+  --color-brand-border: #dce5ed;
+  --color-brand-soft: #f9fafc;
+  --color-brand-teal: #68a0b1;
+  --color-brand-teal-dark: #4c8da0;
+  --color-brand-green: #16c568;
 }
 
 :root {

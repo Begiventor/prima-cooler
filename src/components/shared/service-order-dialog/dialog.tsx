@@ -36,6 +36,16 @@ export function ServiceOrderDialog({
           createServiceOrderMessage(selectedTypeLabel, selectedComplaintLabel),
         )
       : undefined;
+  const progressStep =
+    screen === "types"
+      ? 2
+      : screen === "complaints"
+        ? 3
+        : !selectedType
+          ? 1
+          : !selectedComplaint
+            ? 2
+            : 3;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -119,6 +129,21 @@ export function ServiceOrderDialog({
             ? `Pilih satu jenis ${serviceNameLower} yang ingin diservis.`
             : `Pilih keluhan yang paling sesuai dengan kondisi ${serviceNameLower}.`}
       </p>
+      <div
+        aria-label={`Langkah ${progressStep} dari 3`}
+        className="serviceOrderProgress"
+        role="progressbar"
+        aria-valuemax={3}
+        aria-valuemin={1}
+        aria-valuenow={progressStep}
+      >
+        {[1, 2, 3].map((step) => (
+          <span
+            aria-current={step === progressStep ? "step" : undefined}
+            key={step}
+          />
+        ))}
+      </div>
 
       {screen === "summary" ? (
         <div className="serviceOrderSummary">
@@ -131,7 +156,7 @@ export function ServiceOrderDialog({
               onClick={() => setScreen("types")}
               type="button"
             >
-              {selectedTypeLabel ?? "Pilih jenis kulkas"}
+              {selectedTypeLabel ?? `Pilih jenis ${serviceNameLower}`}
             </button>
           </div>
           <div className="serviceOrderFieldGroup">
@@ -178,7 +203,9 @@ export function ServiceOrderDialog({
       ) : (
         <div
           aria-label={
-            screen === "types" ? "Pilihan jenis kulkas" : "Pilihan keluhan"
+            screen === "types"
+              ? `Pilihan jenis ${serviceNameLower}`
+              : "Pilihan keluhan"
           }
           className="serviceOrderChoices"
           role="group"

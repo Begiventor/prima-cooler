@@ -1222,6 +1222,23 @@ body:has(.serviceOrderDialog[open]) {
   margin: 0;
 }
 
+.serviceOrderProgress {
+  display: grid;
+  gap: 7px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 18px 0 15px;
+}
+
+.serviceOrderProgress span {
+  background: var(--color-brand-border);
+  border-radius: 2px;
+  height: 4px;
+}
+
+.serviceOrderProgress span[aria-current="step"] {
+  background: var(--color-brand-teal);
+}
+
 .serviceOrderSummary {
   margin-top: 16px;
 }
@@ -1786,5 +1803,105 @@ body:has(.serviceOrderDialog[open]) {
   .page *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+.freezerCardButton {
+  margin-top: auto;
+}
+
+.freezerDetailSummary {
+  color: var(--color-brand-muted);
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 28px auto;
+  max-width: 720px;
+  text-align: center;
+}
+
+.freezerDetailSubheading {
+  color: var(--color-brand-navy);
+  font-size: 18px;
+  margin: 36px 0 16px;
+  text-align: center;
+}
+
+.freezerDetailBenefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.freezerDetailBenefits li {
+  background: var(--color-brand-white);
+  border: 1px solid var(--color-brand-border);
+  border-radius: 999px;
+  color: var(--color-brand-navy);
+  padding: 9px 16px;
+}
+
+.freezerDetailActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.freezerReviewGrid {
+  gap: 20px;
+  margin-top: 48px;
+}
+
+.freezerPendingReview {
+  min-height: 212px;
+  padding: 24px 26px 20px;
+}
+
+.freezerPendingReview blockquote {
+  font-style: italic;
+}
+
+.freezerPendingStars {
+  color: var(--color-brand-muted);
+}
+
+.freezerPendingStars .starIcon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+.freezerReviewAvatar {
+  align-items: center;
+  background: var(--page-border);
+  color: var(--page-muted);
+  display: flex;
+  justify-content: center;
+}
+
+.freezerReviewAvatar svg {
+  fill: none;
+  height: 23px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  width: 23px;
+}
+
+@media (max-width: 760px) {
+  .freezerReviewGrid {
+    gap: 13px;
+    margin-top: 30px;
+  }
+
+  .freezerPendingReview {
+    min-height: 0;
+    padding: 20px;
   }
 }
