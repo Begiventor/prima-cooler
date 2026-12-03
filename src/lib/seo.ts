@@ -20,6 +20,10 @@ export function createPageMetadata({
     siteConfig.domain && canonicalPath
       ? new URL(canonicalPath, siteConfig.domain).toString()
       : undefined;
+  const ogImageUrl =
+    siteConfig.domain && ogImage
+      ? new URL(ogImage, siteConfig.domain).toString()
+      : undefined;
 
   return {
     title,
@@ -32,13 +36,13 @@ export function createPageMetadata({
       type: "website",
       locale: "id_ID",
       ...(canonicalUrl ? { url: canonicalUrl } : {}),
-      ...(ogImage ? { images: [ogImage] } : {}),
+      ...(ogImageUrl ? { images: [ogImageUrl] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      ...(ogImage ? { images: [ogImage] } : {}),
+      ...(ogImageUrl ? { images: [ogImageUrl] } : {}),
     },
   };
 }

@@ -5,6 +5,7 @@ import { siteConfig } from "@/lib/config";
 import { createPageMetadata } from "@/lib/seo";
 import { homeContent } from "@/modules/home/content";
 import "./globals.css";
+import "@/components/sections/refrigerator-page.css";
 
 export const metadata: Metadata = {
   ...createPageMetadata({
