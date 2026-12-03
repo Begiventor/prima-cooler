@@ -4,6 +4,7 @@ import { ServiceOrderLauncher } from "@/components/shared/service-order-dialog/l
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { siteConfig } from "@/lib/config";
 import { createGmailComposeUrl, createWhatsAppUrl } from "@/lib/contact-links";
+import { bookingComplaints } from "@/modules/refrigerator/data";
 import {
   freezerComplaints,
   freezerCallToActionImage,
@@ -21,7 +22,7 @@ const serviceOrderTypes = freezerServices.map(
     imageAlt,
   }),
 );
-const serviceOrderComplaints = freezerComplaints.map(({ slug, title }) => ({
+const serviceOrderComplaints = bookingComplaints.map(({ slug, title }) => ({
   value: slug,
   label: title,
 }));
@@ -375,13 +376,17 @@ function ServiceTypes() {
                     <li key={benefit}>{benefit}</li>
                   ))}
                 </ul>
-                <Link
-                  aria-label={`Lihat layanan ${service.title}`}
+                <ServiceOrderLauncher
+                  href={createWhatsAppUrl(service.whatsappMessage)}
+                  initialType={service.slug}
+                  label={`Lihat layanan ${service.title}`}
                   className={`${styles.cardButton} freezerCardButton`}
-                  href={`/layanan/${service.slug}`}
+                  complaints={serviceOrderComplaints}
+                  serviceName="Freezer"
+                  types={serviceOrderTypes}
                 >
                   Lihat Layanan
-                </Link>
+                </ServiceOrderLauncher>
               </div>
             </article>
           ))}
