@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 
 export default function HomePage() {
@@ -7,8 +8,12 @@ export default function HomePage() {
         {siteConfig.brand}
       </h1>
       <p className="mt-4 max-w-xl text-lg text-brand-gray-700">
-        Informasi layanan akan ditampilkan di sini.
+        Informasi layanan perbaikan chiller, showcase, dan cold display untuk
+        kebutuhan usaha.
       </p>
+      <Link className="button button--primary mt-6 w-fit" href="/chiller">
+        Lihat layanan service chiller
+      </Link>
     </main>
   );
 }
