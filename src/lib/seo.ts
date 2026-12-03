@@ -21,9 +21,9 @@ export function createPageMetadata({
       ? new URL(canonicalPath, siteConfig.domain).toString()
       : undefined;
   const ogImageUrl =
-    siteConfig.domain && ogImage
+    ogImage && siteConfig.domain
       ? new URL(ogImage, siteConfig.domain).toString()
-      : undefined;
+      : ogImage;
 
   return {
     title,
