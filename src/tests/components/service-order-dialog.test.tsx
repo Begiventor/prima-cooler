@@ -3,11 +3,12 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { ServiceOrderDialog } from "@/components/shared/service-order-dialog/dialog";
 import type { ServiceOrderOption } from "@/components/shared/service-order-dialog/types";
+import { FreezerPage } from "@/components/sections/freezer-page";
 import {
   bookingComplaints,
   refrigeratorTypes,
 } from "@/modules/refrigerator/data";
-import { freezerComplaints, freezerServices } from "@/modules/freezer/data";
+import { freezerServices } from "@/modules/freezer/data";
 
 const types: ServiceOrderOption[] = refrigeratorTypes.map(
   ({ slug, title, image, imageAlt }) => ({
@@ -29,7 +30,7 @@ const freezerTypes: ServiceOrderOption[] = freezerServices.map(
     label: title,
   }),
 );
-const freezerOrderComplaints: ServiceOrderOption[] = freezerComplaints.map(
+const freezerOrderComplaints: ServiceOrderOption[] = bookingComplaints.map(
   ({ slug, title }) => ({
     value: slug,
     label: title,
@@ -53,6 +54,25 @@ function renderDialog(initialType?: string) {
 }
 
 describe("ServiceOrderDialog", () => {
+  it("opens the freezer order popup from a service card with its type selected", async () => {
+    const user = userEvent.setup();
+    render(<FreezerPage />);
+
+    await user.click(
+      screen.getByRole("link", { name: "Lihat layanan Freezer Chest" }),
+    );
+
+    const dialog = await screen.findByRole("dialog", {
+      name: "Pesan Service Freezer",
+    });
+    expect(
+      within(dialog).getByRole("button", { name: "Freezer Chest" }),
+    ).toBeInTheDocument();
+    expect(
+      within(dialog).getByRole("link", { name: "Lanjut ke WhatsApp" }),
+    ).toHaveAttribute("aria-disabled", "true");
+  });
+
   it("keeps the WhatsApp action disabled until both choices are selected", async () => {
     const user = userEvent.setup();
     const onClose = renderDialog();
@@ -153,7 +173,7 @@ describe("ServiceOrderDialog", () => {
     expect(whatsappLink).toHaveAttribute("rel", "noopener noreferrer");
   });
 
-  it("uses the freezer catalog through the three-step WhatsApp order flow", async () => {
+  it("uses the freezer catalog through the three-screen WhatsApp order flow", async () => {
     const user = userEvent.setup();
     const onClose = vi.fn();
 
@@ -168,6 +188,9 @@ describe("ServiceOrderDialog", () => {
 
     const dialog = await screen.findByRole("dialog");
     expect(
+      within(dialog).getByRole("heading", { name: "Pesan Service Freezer" }),
+    ).toBeInTheDocument();
+    expect(
       within(dialog).getByRole("button", { name: "Pilih jenis freezer" }),
     ).toBeInTheDocument();
 
@@ -175,7 +198,9 @@ describe("ServiceOrderDialog", () => {
       within(dialog).getByRole("button", { name: "Pilih jenis freezer" }),
     );
     expect(
-      within(dialog).getByRole("progressbar", { name: "Langkah 2 dari 3" }),
+      within(dialog).getByRole("heading", {
+        name: "Freezer Anda yang mana?",
+      }),
     ).toBeInTheDocument();
 
     const typeGroup = within(dialog).getByRole("group", {
@@ -189,21 +214,27 @@ describe("ServiceOrderDialog", () => {
     await user.click(
       within(typeGroup).getByRole("button", { name: "Freezer Chest" }),
     );
+    expect(
+      within(dialog).getByRole("button", { name: "Freezer Chest" }),
+    ).toBeInTheDocument();
     await user.click(
       within(dialog).getByRole("button", { name: "Pilih keluhan" }),
     );
+    expect(
+      within(dialog).getByRole("heading", { name: "Apa kendalanya?" }),
+    ).toBeInTheDocument();
 
     const complaintGroup = within(dialog).getByRole("group", {
       name: "Pilihan keluhan",
     });
     expect(
       within(complaintGroup).getAllByRole("button", {
-        name: /Freezer Tidak Dingin|Es Menumpuk \(Frost\)|Bunyi Berisik|Air Bocor di Bawah|Pintu Tidak Rapat|Kompresor Mati/,
+        name: /Tidak dingin|Bunyi berisik|Air menetes|Es menumpuk|Mati total|Keluhan lainnya/,
       }),
     ).toHaveLength(6);
     await user.click(
       within(complaintGroup).getByRole("button", {
-        name: "Freezer Tidak Dingin",
+        name: "Tidak dingin",
       }),
     );
 
@@ -217,13 +248,48 @@ describe("ServiceOrderDialog", () => {
     }
 
     expect(new URL(href).searchParams.get("text")).toBe(
-      "Halo Prima Cooler, saya ingin service Freezer Chest. Keluhan: Freezer Tidak Dingin.",
+      "Halo Prima Cooler, saya ingin service Freezer Chest. Keluhan: Tidak dingin.",
     );
-    expect(
-      within(dialog).getByRole("progressbar", { name: "Langkah 3 dari 3" }),
-    ).toBeInTheDocument();
     await user.click(whatsappLink);
     expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  it("keeps the generic complaint valid in the WhatsApp message", async () => {
+    const user = userEvent.setup();
+    render(
+      <ServiceOrderDialog
+        complaints={freezerOrderComplaints}
+        onClose={vi.fn()}
+        serviceName="Freezer"
+        types={freezerTypes}
+      />,
+    );
+
+    const dialog = await screen.findByRole("dialog");
+    await user.click(
+      within(dialog).getByRole("button", { name: "Pilih jenis freezer" }),
+    );
+    await user.click(
+      within(dialog).getByRole("button", { name: "Freezer Box Mini" }),
+    );
+    await user.click(
+      within(dialog).getByRole("button", { name: "Pilih keluhan" }),
+    );
+    await user.click(
+      within(dialog).getByRole("button", { name: "Keluhan lainnya" }),
+    );
+
+    const href = within(dialog)
+      .getByRole("link", { name: "Lanjut ke WhatsApp" })
+      .getAttribute("href");
+    expect(href).not.toBeNull();
+    if (!href) {
+      throw new Error("WhatsApp link must be available after both choices.");
+    }
+
+    expect(new URL(href).searchParams.get("text")).toBe(
+      "Halo Prima Cooler, saya ingin service Freezer Box Mini. Keluhan: Keluhan lainnya.",
+    );
   });
 
   it("uses a preselected refrigerator type in the summary", async () => {

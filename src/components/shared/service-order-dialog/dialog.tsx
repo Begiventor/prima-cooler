@@ -36,17 +36,6 @@ export function ServiceOrderDialog({
           createServiceOrderMessage(selectedTypeLabel, selectedComplaintLabel),
         )
       : undefined;
-  const progressStep =
-    screen === "types"
-      ? 2
-      : screen === "complaints"
-        ? 3
-        : !selectedType
-          ? 1
-          : !selectedComplaint
-            ? 2
-            : 3;
-
   useEffect(() => {
     const dialog = dialogRef.current;
     if (dialog && !dialog.open) {
@@ -129,22 +118,6 @@ export function ServiceOrderDialog({
             ? `Pilih satu jenis ${serviceNameLower} yang ingin diservis.`
             : `Pilih keluhan yang paling sesuai dengan kondisi ${serviceNameLower}.`}
       </p>
-      <div
-        aria-label={`Langkah ${progressStep} dari 3`}
-        className="serviceOrderProgress"
-        role="progressbar"
-        aria-valuemax={3}
-        aria-valuemin={1}
-        aria-valuenow={progressStep}
-      >
-        {[1, 2, 3].map((step) => (
-          <span
-            aria-current={step === progressStep ? "step" : undefined}
-            key={step}
-          />
-        ))}
-      </div>
-
       {screen === "summary" ? (
         <div className="serviceOrderSummary">
           <div className="serviceOrderFieldGroup">
@@ -234,9 +207,9 @@ export function ServiceOrderDialog({
                   alt={option.imageAlt ?? ""}
                   className="serviceOrderTypeImage"
                   height={52}
-                  sizes="76px"
+                  sizes="52px"
                   src={option.image}
-                  width={76}
+                  width={52}
                 />
               ) : null}
               <span>{option.label}</span>
