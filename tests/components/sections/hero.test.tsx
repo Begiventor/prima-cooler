@@ -1,9 +1,43 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Hero } from "@/components/sections/hero";
 import { siteConfig } from "@/lib/config";
 
 describe("Hero", () => {
+  beforeEach(() => {
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn(
+        (): MediaQueryList =>
+          ({
+            matches: true,
+            media: "(prefers-reduced-motion: reduce)",
+            onchange: null,
+            addEventListener: vi.fn(),
+            removeEventListener: vi.fn(),
+            addListener: vi.fn(),
+            removeListener: vi.fn(),
+            dispatchEvent: vi.fn(() => true),
+          }) as MediaQueryList,
+      ),
+    );
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("renders a snowfall canvas beneath the hero content", async () => {
+    const { container } = render(<Hero />);
+
+    await waitFor(() => {
+      expect(container.querySelector("#beranda canvas")).toHaveAttribute(
+        "aria-hidden",
+        "true",
+      );
+    });
+  });
+
   it("renders the main service heading, supporting image, and trust points", () => {
     render(<Hero />);
 

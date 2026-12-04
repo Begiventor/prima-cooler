@@ -5,11 +5,16 @@ import companyProfile from "@/assets/images/home/company-profile.png";
 import { createPhoneUrl } from "@/lib/contact-links";
 import { getWhatsappUrl } from "@/lib/links";
 import { heroTrust, homeContent } from "@/modules/home/content";
+import { SnowfallEffect } from "@/components/ui/snowfall-effect";
 
 export function Hero() {
   return (
-    <section id="beranda" className="hero-surface overflow-hidden">
-      <div className="home-hero-content mx-auto grid max-w-[1280px] items-center gap-8 px-4 py-8 sm:px-6 sm:py-12 lg:px-8 min-[761px]:min-h-[595px] min-[761px]:grid-cols-[minmax(0,1fr)_minmax(350px,.95fr)] min-[761px]:gap-[45px] min-[761px]:px-8 min-[1081px]:grid-cols-[minmax(0,1fr)_minmax(420px,.95fr)] min-[1081px]:gap-[clamp(48px,7vw,105px)]">
+    <section
+      id="beranda"
+      className="hero-surface relative isolate overflow-hidden"
+    >
+      <SnowfallEffect />
+      <div className="home-hero-content relative z-10 mx-auto grid max-w-[1280px] items-center gap-8 px-4 py-8 sm:px-6 sm:py-12 lg:px-8 min-[761px]:min-h-[595px] min-[761px]:grid-cols-[minmax(0,1fr)_minmax(350px,.95fr)] min-[761px]:gap-[45px] min-[761px]:px-8 min-[1081px]:grid-cols-[minmax(0,1fr)_minmax(420px,.95fr)] min-[1081px]:gap-[clamp(48px,7vw,105px)]">
         <div>
           <h1 className="max-w-[580px] text-[34px] font-black leading-[1.02] tracking-tight text-ink min-[640px]:text-[30px] min-[768px]:text-[38px] min-[1024px]:text-[48px]">
             Jasa Service <span className="text-brand">Kulkas,</span>

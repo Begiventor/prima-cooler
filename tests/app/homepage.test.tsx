@@ -1,7 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import HomePage from "@/app/(public)/page";
-import { areas, homeContent } from "@/modules/home/content";
+import { serviceAreas } from "@/modules/area-layanan/data";
+import { homeContent } from "@/modules/home/content";
 import { siteConfig } from "@/lib/config";
 
 describe("homepage route", () => {
@@ -36,7 +37,7 @@ describe("homepage route", () => {
       telephone: siteConfig.contact.phone,
       email: siteConfig.contact.email,
       openingHoursSpecification: siteConfig.contact.operatingHoursSchema,
-      areaServed: [...areas],
+      areaServed: [...serviceAreas],
     });
     expect(business).not.toHaveProperty("address");
     expect(screen.getByRole("main")).toBeInTheDocument();

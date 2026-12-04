@@ -132,18 +132,7 @@ export const processSteps = [
   "Selesai & garansi",
 ] as const;
 
-export const areas = [
-  "Jakarta Pusat",
-  "Jakarta Selatan",
-  "Jakarta Timur",
-  "Jakarta Barat",
-  "Jakarta Utara",
-  "Bekasi",
-  "Depok",
-  "Tangerang",
-  "Bogor",
-  "Dan Sekitarnya",
-] as const;
+export { serviceAreas as areas } from "@/modules/area-layanan/data";
 
 export const testimonials = [
   {
