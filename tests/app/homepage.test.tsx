@@ -49,7 +49,7 @@ describe("homepage route", () => {
     const phoneLinks = screen.getAllByRole("link", {
       name: "Telepon Prima Cooler",
     });
-    const floatingPhoneLink = screen.getByTitle("Telepon Prima Cooler");
+    const floatingPhoneLink = screen.getByTitle("Telepon Prima Cooler.");
 
     expect(phoneLinks).toHaveLength(2);
     expect(floatingPhoneLink).toHaveAttribute(

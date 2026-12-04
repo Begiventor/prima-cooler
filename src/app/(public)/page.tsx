@@ -9,6 +9,7 @@ import { Statistics } from "@/components/sections/statistics";
 import { Brands } from "@/components/sections/brands";
 import { WhyCta } from "@/components/sections/why-cta";
 import { Footer } from "@/components/sections/footer";
+import { FloatingPhone } from "@/components/sections/floating-phone";
 import { siteConfig } from "@/lib/config";
 import { areas, homeContent } from "@/modules/home/content";
 
@@ -45,6 +46,7 @@ export default function HomePage() {
         <WhyCta />
       </main>
       <Footer />
+      <FloatingPhone />
     </>
   );
 }
