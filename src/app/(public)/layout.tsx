@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { FloatingPhone } from "@/components/sections/floating-phone";
 import { FloatingWhatsapp } from "@/components/sections/floating-whatsapp";
 
 export default function PublicLayout({
@@ -9,6 +10,7 @@ export default function PublicLayout({
   return (
     <div className="min-h-screen">
       {children}
+      <FloatingPhone />
       <FloatingWhatsapp />
     </div>
   );
