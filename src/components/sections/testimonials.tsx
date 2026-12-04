@@ -13,7 +13,7 @@ export function Testimonials() {
           <h2 className="text-[26px] font-black tracking-tight text-ink md:text-3xl">
             {homeContent.testimonials.title}
           </h2>
-          <p className="mt-3 text-sm text-muted">
+          <p className="mt-3 text-base text-muted">
             {homeContent.testimonials.subtitle}
           </p>
         </header>
@@ -24,12 +24,12 @@ export function Testimonials() {
               className="flex min-h-52 flex-col rounded-xl border border-line bg-brand-soft p-5 shadow-sm md:p-6"
             >
               <div
-                className="text-sm tracking-wide text-gold"
+                className="text-base tracking-wide text-gold"
                 aria-label="5 bintang"
               >
                 ★★★★★
               </div>
-              <blockquote className="mt-3 flex-1 text-xs leading-6 text-muted">
+              <blockquote className="mt-3 flex-1 text-sm leading-6 text-muted">
                 “{testimonial.quote}”
               </blockquote>
               <figcaption className="mt-4 flex items-center gap-3 border-t border-line pt-3">
@@ -42,7 +42,7 @@ export function Testimonials() {
                     .map((part) => part[0])
                     .join("")}
                 </span>
-                <span className="text-xs font-black text-ink">
+                <span className="text-sm font-black text-ink">
                   {testimonial.name}
                 </span>
               </figcaption>
@@ -57,7 +57,7 @@ export function Testimonials() {
             <strong className="text-2xl text-ink">
               {homeContent.testimonials.rating.score}
             </strong>
-            <span className="text-sm text-gold" aria-hidden="true">
+            <span className="text-base text-gold" aria-hidden="true">
               ★★★★★
             </span>
           </div>
@@ -74,7 +74,7 @@ export function Testimonials() {
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex h-11 items-center gap-2 rounded-md bg-brand-green px-5 text-sm font-bold text-on-whatsapp hover:-translate-y-0.5"
+            className="mt-4 inline-flex h-11 items-center gap-2 rounded-md bg-brand-green px-5 text-base font-bold text-on-whatsapp hover:-translate-y-0.5"
           >
             <WhatsappIcon className="size-4" />
             {homeContent.testimonials.cta}

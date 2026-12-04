@@ -51,15 +51,12 @@ Route detail layanan dapat ditambahkan di `src/app/(public)/layanan/[slug]/`.
 ## Data resmi
 
 Data kontak terpusat di `src/lib/config.ts`. Nomor WhatsApp resmi sudah
-dikonfirmasi dan disimpan dalam format internasional; ganti placeholder email,
-alamat, dan jam operasional hanya dengan nilai resmi. `domain` sengaja bernilai
-`null` sampai domain produksi dikonfirmasi; canonical URL tidak akan dibuat
-sebelum domain tersebut tersedia.
-Data kontak terpusat di `src/lib/config.ts`. Nomor WhatsApp dan email yang
-tercantum sudah dikonfirmasi; alamat dan jam operasional tetap berupa
-placeholder sampai tersedia data resmi. `domain` sengaja bernilai `null`
-sampai domain produksi dikonfirmasi; canonical URL tidak akan dibuat sebelum
-domain tersebut tersedia.
+dikonfirmasi dan disimpan dalam format internasional. Jam operasional yang
+telah dikonfirmasi adalah setiap hari, termasuk hari libur nasional, dengan
+respons WhatsApp dan kedatangan teknisi 24 jam; teks tampilan dan spesifikasi
+JSON-LD dikelola dari konfigurasi yang sama. Alamat tetap berupa placeholder.
+`domain` sengaja bernilai `null` sampai domain produksi dikonfirmasi; canonical
+URL tidak akan dibuat sebelum domain tersebut tersedia.
 
 Warna antarmuka didefinisikan sebagai token Tailwind di
 `src/app/globals.css`. Data layanan baru harus mengikuti tipe

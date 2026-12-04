@@ -26,15 +26,13 @@ function createContactJsonLd(): Record<string, unknown> {
     "@type": "LocalBusiness",
     name: siteConfig.brand,
     ...(siteConfig.domain ? { url: siteConfig.domain } : {}),
-    ...(isConfiguredBusinessValue(contact.whatsapp)
-      ? { telephone: `+${contact.whatsapp}` }
+    ...(isConfiguredBusinessValue(contact.phone)
+      ? { telephone: contact.phone }
       : {}),
     ...(isConfiguredBusinessValue(contact.email)
       ? { email: contact.email }
       : {}),
-    ...(isConfiguredBusinessValue(contact.operatingHoursSchema)
-      ? { openingHours: contact.operatingHoursSchema }
-      : {}),
+    openingHoursSpecification: contact.operatingHoursSchema,
     areaServed: contactPageContent.coverage.map((name) => ({
       "@type": "City",
       name,

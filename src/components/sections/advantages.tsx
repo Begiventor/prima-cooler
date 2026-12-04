@@ -33,7 +33,7 @@ export function Advantages() {
       className="bg-surface py-12 sm:py-14 md:py-16 lg:py-24"
     >
       <div className="mx-auto max-w-[1120px] px-4 sm:px-6 lg:px-8">
-        <p className="text-center text-[9px] font-bold uppercase tracking-[0.18em] text-brand">
+        <p className="text-center text-sm font-bold uppercase tracking-[0.18em] text-brand">
           {homeContent.advantages.eyebrow}
         </p>
         <h2 className="mt-2 text-center text-[26px] font-black tracking-tight text-ink md:text-3xl">
@@ -61,8 +61,8 @@ export function Advantages() {
                   {icons[index]}
                 </svg>
               </span>
-              <h3 className="mt-6 text-sm font-black text-ink">{item.title}</h3>
-              <p className="mt-3 text-sm leading-6 text-muted">
+              <h3 className="mt-6 text-base font-black text-ink">{item.title}</h3>
+              <p className="mt-3 text-base leading-6 text-muted">
                 {item.description}
               </p>
             </article>

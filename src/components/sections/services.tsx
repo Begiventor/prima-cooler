@@ -8,6 +8,7 @@ import {
   bookingComplaints,
   refrigeratorTypes,
 } from "@/modules/refrigerator/data";
+import { freezerServices } from "@/modules/freezer/data";
 import { chillerIssues, chillerServices } from "@/modules/services/chiller";
 
 const images: Record<"kulkas" | "freezer" | "chiller", StaticImageData> = {
@@ -16,6 +17,14 @@ const images: Record<"kulkas" | "freezer" | "chiller", StaticImageData> = {
   chiller: serviceChiller,
 };
 const serviceOrderTypes = refrigeratorTypes.map(
+  ({ slug, title, image, imageAlt }) => ({
+    value: slug,
+    label: title,
+    image,
+    imageAlt,
+  }),
+);
+const freezerOrderTypes = freezerServices.map(
   ({ slug, title, image, imageAlt }) => ({
     value: slug,
     label: title,
@@ -40,7 +49,7 @@ const chillerOrderComplaints = chillerIssues.map(({ title }) => ({
   label: title,
 }));
 const buttonClassName =
-  "mt-4 flex w-full h-10 items-center justify-center rounded-md bg-brand text-xs font-bold text-on-brand! hover:bg-brand-deep";
+  "mt-4 flex w-full h-10 items-center justify-center rounded-md bg-brand text-sm font-bold text-on-brand! hover:bg-brand-deep";
 
 export function Services() {
   return (
@@ -50,13 +59,13 @@ export function Services() {
     >
       <div className="mx-auto max-w-[1120px] px-4 sm:px-6 lg:px-8">
         <header className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand">
             {homeContent.services.eyebrow}
           </p>
           <h2 className="mt-2 text-[26px] font-black tracking-tight text-ink md:text-3xl">
             {homeContent.services.title}
           </h2>
-          <p className="mt-2 text-xs leading-5 text-muted">
+          <p className="mt-2 text-sm leading-5 text-muted">
             {homeContent.services.description}
           </p>
         </header>
@@ -80,7 +89,7 @@ export function Services() {
                 <h3 className="text-[15px] font-black text-ink">
                   {service.title}
                 </h3>
-                <p className="mt-3 min-h-14 text-xs leading-6 text-muted">
+                <p className="mt-3 min-h-14 text-sm leading-6 text-muted">
                   {service.description}
                 </p>
                 {service.image === "kulkas" ? (
@@ -99,7 +108,8 @@ export function Services() {
                     className={buttonClassName}
                     complaints={serviceOrderComplaints}
                     serviceName="Freezer"
-                    types={serviceOrderTypes}
+                    types={freezerOrderTypes}
+                    enableEmail
                   >
                     Lihat Layanan
                   </ServiceOrderLauncher>
