@@ -29,7 +29,7 @@ export function ContactPage() {
         <div className="mx-auto w-[min(1120px,calc(100%-2rem))] sm:w-[min(1120px,calc(100%-3rem))]">
           <nav
             aria-label="Breadcrumb"
-            className="text-sm font-semibold text-muted"
+            className="text-base font-semibold text-muted"
           >
             <Link className="transition-colors hover:text-brand" href="/">
               Beranda
@@ -42,7 +42,7 @@ export function ContactPage() {
             </span>
           </nav>
           <div className="mt-9 max-w-3xl sm:mt-12">
-            <p className="contact-eyebrow text-sm font-extrabold uppercase tracking-wide">
+            <p className="contact-eyebrow text-base font-extrabold uppercase tracking-wide">
               {contactPageContent.hero.eyebrow}
             </p>
             <h1 className="mt-4 max-w-2xl text-4xl font-black leading-[1.08] tracking-[-0.045em] text-ink sm:text-5xl lg:text-[58px]">
@@ -51,7 +51,7 @@ export function ContactPage() {
             <p className="mt-5 max-w-3xl text-base leading-7 text-muted sm:text-lg">
               {contactPageContent.hero.description}
             </p>
-            <ul className="mt-5 flex flex-wrap gap-x-3 gap-y-1 text-sm font-bold text-brand sm:text-base">
+            <ul className="mt-5 flex flex-wrap gap-x-3 gap-y-1 text-base font-bold text-brand sm:text-base">
               {contactPageContent.hero.trustPoints.map((point, index) => (
                 <li className="flex items-center gap-3" key={point}>
                   {index > 0 ? <span aria-hidden="true">•</span> : null}
@@ -138,7 +138,7 @@ export function ContactPage() {
             aria-labelledby="consultation-title"
           >
             <div className="relative z-10">
-              <p className="contact-eyebrow text-sm font-extrabold uppercase tracking-wide">
+              <p className="contact-eyebrow text-base font-extrabold uppercase tracking-wide">
                 Mulai konsultasi
               </p>
               <h2
@@ -165,7 +165,7 @@ export function ContactPage() {
                       <h3 className="text-lg font-extrabold tracking-[-0.03em] text-ink">
                         {equipment.title}
                       </h3>
-                      <p className="mt-1 text-sm leading-6 text-muted">
+                      <p className="mt-1 text-base leading-6 text-muted">
                         {equipment.description}
                       </p>
                       {href ? (
@@ -182,7 +182,7 @@ export function ContactPage() {
                   );
                 })}
               </div>
-              <div className="contact-panel-note mt-6 border-t pt-5 text-sm leading-6 text-muted">
+              <div className="contact-panel-note mt-6 border-t pt-5 text-base leading-6 text-muted">
                 <p>
                   Siapkan merek unit, keluhan, dan lokasi Anda agar tim kami
                   dapat membantu dengan lebih tepat.
@@ -202,7 +202,7 @@ export function ContactPage() {
       >
         <div className="mx-auto grid w-[min(1120px,calc(100%-2rem))] items-start gap-9 sm:w-[min(1120px,calc(100%-3rem))] lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
           <div>
-            <p className="contact-eyebrow text-sm font-extrabold uppercase tracking-wide">
+            <p className="contact-eyebrow text-base font-extrabold uppercase tracking-wide">
               Area layanan
             </p>
             <h2
@@ -221,7 +221,7 @@ export function ContactPage() {
             {areaUrl ? (
               <a
                 aria-label="Tanyakan cakupan area layanan Prima Cooler via WhatsApp"
-                className="contact-area-action mt-6 inline-flex min-h-11 items-center rounded-lg px-5 py-3 text-sm font-bold transition-colors"
+                className="contact-area-action mt-6 inline-flex min-h-11 items-center rounded-lg px-5 py-3 text-base font-bold transition-colors"
                 href={areaUrl}
                 {...externalLinkAttributes}
               >
@@ -254,7 +254,7 @@ export function ContactPage() {
         aria-labelledby="consultation-flow-title"
       >
         <div className="mx-auto w-[min(1120px,calc(100%-2rem))] sm:w-[min(1120px,calc(100%-3rem))]">
-          <p className="contact-eyebrow text-sm font-extrabold uppercase tracking-wide">
+          <p className="contact-eyebrow text-base font-extrabold uppercase tracking-wide">
             Alur konsultasi
           </p>
           <h2
@@ -307,7 +307,7 @@ function ContactMethodCard({
       className={`contact-method-card rounded-xl border p-5 ${isWhatsApp ? "contact-method-card--whatsapp" : ""}`}
     >
       <p
-        className={`flex items-center gap-2 text-sm font-extrabold ${isWhatsApp ? "contact-whatsapp-link" : "contact-link"}`}
+        className={`flex items-center gap-2 text-base font-extrabold ${isWhatsApp ? "contact-whatsapp-link" : "contact-link"}`}
       >
         {labelIcon}
         {label}
@@ -315,7 +315,7 @@ function ContactMethodCard({
       <p className="mt-2 text-xl font-black tracking-[-0.03em] text-ink">
         {value}
       </p>
-      <p className="mt-2 text-sm leading-6 text-muted">{description}</p>
+      <p className="mt-2 text-base leading-6 text-muted">{description}</p>
       <div className="mt-3">{action}</div>
     </article>
   );

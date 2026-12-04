@@ -245,7 +245,7 @@ export function FloatingWhatsapp() {
       rel="noopener noreferrer"
       aria-label="Chat Prima Cooler melalui WhatsApp"
       aria-describedby="floating-whatsapp-instructions"
-      className={`fixed right-4 z-50 grid size-12 touch-none place-items-center rounded-full bg-brand-green text-on-whatsapp shadow-md transition-transform hover:scale-105 sm:right-6 ${
+      className={`fixed right-4 z-50 grid size-16 touch-none place-items-center rounded-full bg-brand-green text-on-whatsapp shadow-md transition-transform hover:scale-105 sm:right-6 ${
         isDragging ? "cursor-grabbing shadow-lg" : "cursor-grab"
       }`}
       draggable={false}
@@ -274,7 +274,7 @@ export function FloatingWhatsapp() {
       }
       title="Tahan dan geser untuk memindahkan"
     >
-      <WhatsappIcon className="size-7" />
+      <WhatsappIcon className="size-11" />
       <span className="sr-only" id="floating-whatsapp-instructions">
         Tahan dan geser untuk memindahkan tombol. Saat fokus, gunakan tombol
         panah untuk mengatur posisinya.

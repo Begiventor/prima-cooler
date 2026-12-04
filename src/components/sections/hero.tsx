@@ -18,7 +18,7 @@ export function Hero() {
             <br />
             Profesional
           </h1>
-          <p className="mt-4 max-w-[500px] text-sm leading-6 text-muted min-[640px]:mt-3 min-[640px]:text-[10px] min-[640px]:leading-4 lg:text-sm lg:leading-6">
+          <p className="mt-4 max-w-[500px] text-base leading-6 text-muted min-[640px]:mt-3 min-[640px]:text-sm min-[640px]:leading-4 lg:text-base lg:leading-6">
             {homeContent.hero.description}
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-2 min-[640px]:mt-4">
@@ -28,7 +28,7 @@ export function Hero() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center justify-center gap-2 self-start rounded-md bg-brand-green px-4 text-xs font-bold text-on-whatsapp shadow-sm hover:-translate-y-0.5 min-[640px]:h-9 min-[640px]:px-3 min-[640px]:text-[10px] lg:h-10 lg:px-4 lg:text-sm"
+              className="inline-flex h-10 items-center justify-center gap-2 self-start rounded-md bg-brand-green px-4 text-sm font-bold text-on-whatsapp shadow-sm hover:-translate-y-0.5 min-[640px]:h-9 min-[640px]:px-3 min-[640px]:text-sm lg:h-10 lg:px-4 lg:text-base"
               aria-label="Konsultasi layanan Prima Cooler melalui WhatsApp"
             >
               <WhatsappIcon />
@@ -36,19 +36,19 @@ export function Hero() {
             </a>
             <a
               href={createPhoneUrl()}
-              className="inline-flex h-10 items-center justify-center gap-2 self-start rounded-md border border-line bg-surface px-4 text-xs font-bold text-brand shadow-sm transition-colors hover:-translate-y-0.5 hover:bg-surface-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand min-[640px]:h-9 min-[640px]:px-3 min-[640px]:text-[10px] lg:h-10 lg:px-4 lg:text-sm"
+              className="inline-flex h-10 items-center justify-center gap-2 self-start rounded-md border border-line bg-surface px-4 text-sm font-bold text-brand shadow-sm transition-colors hover:-translate-y-0.5 hover:bg-surface-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand min-[640px]:h-9 min-[640px]:px-3 min-[640px]:text-sm lg:h-10 lg:px-4 lg:text-base"
               aria-label="Telepon Prima Cooler"
             >
               <PhoneIcon />
               Telepon
             </a>
           </div>
-          <ul className="mt-5 grid max-w-[520px] grid-cols-2 gap-x-4 gap-y-2 text-[11px] text-muted min-[640px]:mt-4 min-[640px]:gap-x-2 min-[640px]:text-[9px] lg:gap-x-4 lg:text-[11px]">
+          <ul className="mt-5 grid max-w-[520px] grid-cols-2 gap-x-4 gap-y-2 text-[11px] text-muted min-[640px]:mt-4 min-[640px]:gap-x-2 min-[640px]:text-sm lg:gap-x-4 lg:text-[11px]">
             {heroTrust.map((item, index) => (
               <li key={item} className="flex items-start gap-2">
                 <span
                   aria-hidden="true"
-                  className="mt-[-1px] grid size-5 shrink-0 place-items-center rounded border border-brand/20 bg-brand/10 text-[10px] font-bold text-brand min-[640px]:size-4"
+                  className="mt-[-1px] grid size-5 shrink-0 place-items-center rounded border border-brand/20 bg-brand/10 text-sm font-bold text-brand min-[640px]:size-4"
                 >
                   {["✓", "↗", "✓", "✓"][index]}
                 </span>

@@ -33,7 +33,7 @@ export function Footer() {
         </div>
         <nav aria-label="Layanan footer">
           <h2 className="font-black text-ink">Layanan</h2>
-          <ul className="mt-5 grid gap-4 text-sm text-muted">
+          <ul className="mt-5 grid gap-4 text-base text-muted">
             <li>
               <a className="hover:text-brand" href="#layanan">
                 Service Kulkas
@@ -58,7 +58,7 @@ export function Footer() {
         </nav>
         <nav aria-label="Informasi perusahaan">
           <h2 className="font-black text-ink">Informasi</h2>
-          <ul className="mt-5 grid gap-4 text-sm text-muted">
+          <ul className="mt-5 grid gap-4 text-base text-muted">
             <li>
               <a className="hover:text-brand" href="#keunggulan">
                 Tentang Kami
@@ -83,7 +83,7 @@ export function Footer() {
         </nav>
         <div>
           <h2 className="font-black text-ink">Kontak</h2>
-          <ul className="mt-5 grid gap-4 text-sm text-muted">
+          <ul className="mt-5 grid gap-4 text-base text-muted">
             <li>
               <a
                 href={getWhatsappUrl(
@@ -108,7 +108,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="mx-auto mt-12 max-w-7xl border-t border-line px-4 pt-8 text-sm text-muted sm:px-6 lg:px-8">
+      <div className="mx-auto mt-12 max-w-7xl border-t border-line px-4 pt-8 text-base text-muted sm:px-6 lg:px-8">
         © {homeContent.copyrightYear} {siteConfig.brand}. Semua hak dilindungi.
       </div>
     </footer>

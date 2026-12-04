@@ -15,7 +15,7 @@ export function Statistics() {
               <dd className="text-2xl font-black sm:text-[32px]">
                 {stat.value ?? siteConfig.contact.operatingHours}
               </dd>
-              <dt className="mt-2 text-xs">{stat.label}</dt>
+              <dt className="mt-2 text-sm">{stat.label}</dt>
             </div>
           ))}
         </dl>
