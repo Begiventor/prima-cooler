@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
-import { createWhatsAppUrl } from "@/lib/contact-links";
+import { createGmailComposeUrl, createWhatsAppUrl } from "@/lib/contact-links";
 import { createServiceOrderMessage } from "@/lib/service-order-message";
 import type { ServiceOrderDialogProps } from "./types";
 
@@ -14,6 +14,7 @@ export function ServiceOrderDialog({
   complaints,
   initialType,
   initialComplaint,
+  enableEmail = false,
   onClose,
 }: ServiceOrderDialogProps) {
   const serviceNameLower = serviceName.toLowerCase();
@@ -33,6 +34,13 @@ export function ServiceOrderDialog({
   const whatsappUrl =
     selectedTypeLabel && selectedComplaintLabel
       ? createWhatsAppUrl(
+          createServiceOrderMessage(selectedTypeLabel, selectedComplaintLabel),
+        )
+      : undefined;
+  const emailUrl =
+    enableEmail && selectedTypeLabel && selectedComplaintLabel
+      ? createGmailComposeUrl(
+          `Service ${serviceName}: ${selectedTypeLabel}`,
           createServiceOrderMessage(selectedTypeLabel, selectedComplaintLabel),
         )
       : undefined;
@@ -162,6 +170,25 @@ export function ServiceOrderDialog({
           >
             Lanjut ke WhatsApp
           </a>
+          {enableEmail ? (
+            <a
+              aria-disabled={!emailUrl}
+              className="serviceOrderEmail"
+              href={emailUrl ?? "#"}
+              onClick={(event) => {
+                if (!emailUrl) {
+                  event.preventDefault();
+                  return;
+                }
+
+                closeDialog();
+              }}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Lanjut ke Gmail
+            </a>
+          ) : null}
           <p className="serviceOrderNote">
             Jadwal dan biaya dikonfirmasi melalui chat.
           </p>
