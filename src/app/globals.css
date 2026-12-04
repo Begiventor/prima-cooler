@@ -24,6 +24,7 @@
   --color-brand-deep: var(--brand-deep);
   --color-whatsapp: var(--whatsapp);
   --color-area: var(--area);
+  --color-area-surface: #68a0b0;
   --color-on-brand: var(--on-brand);
   --color-on-area: var(--on-area);
   --color-on-whatsapp: var(--on-whatsapp);
@@ -152,7 +153,6 @@ body {
 }
 
 a {
-  color: inherit;
   text-decoration: none;
 }
 
