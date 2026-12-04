@@ -11,5 +11,6 @@ export interface ServiceOrderDialogProps {
   complaints: readonly ServiceOrderOption[];
   initialType?: string;
   initialComplaint?: string;
+  enableEmail?: boolean;
   onClose: () => void;
 }

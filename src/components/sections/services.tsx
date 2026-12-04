@@ -8,6 +8,7 @@ import {
   bookingComplaints,
   refrigeratorTypes,
 } from "@/modules/refrigerator/data";
+import { freezerServices } from "@/modules/freezer/data";
 import { chillerIssues, chillerServices } from "@/modules/services/chiller";
 
 const images: Record<"kulkas" | "freezer" | "chiller", StaticImageData> = {
@@ -16,6 +17,14 @@ const images: Record<"kulkas" | "freezer" | "chiller", StaticImageData> = {
   chiller: serviceChiller,
 };
 const serviceOrderTypes = refrigeratorTypes.map(
+  ({ slug, title, image, imageAlt }) => ({
+    value: slug,
+    label: title,
+    image,
+    imageAlt,
+  }),
+);
+const freezerOrderTypes = freezerServices.map(
   ({ slug, title, image, imageAlt }) => ({
     value: slug,
     label: title,
@@ -99,7 +108,8 @@ export function Services() {
                     className={buttonClassName}
                     complaints={serviceOrderComplaints}
                     serviceName="Freezer"
-                    types={serviceOrderTypes}
+                    types={freezerOrderTypes}
+                    enableEmail
                   >
                     Lihat Layanan
                   </ServiceOrderLauncher>

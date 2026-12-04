@@ -18,6 +18,7 @@ interface ServiceOrderLauncherProps {
   children?: ReactNode;
   initialType?: string;
   initialComplaint?: string;
+  enableEmail?: boolean;
 }
 
 export function ServiceOrderLauncher({
@@ -29,6 +30,7 @@ export function ServiceOrderLauncher({
   children,
   initialType,
   initialComplaint,
+  enableEmail = false,
 }: ServiceOrderLauncherProps) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -47,6 +49,7 @@ export function ServiceOrderLauncher({
           complaints={complaints}
           initialComplaint={initialComplaint}
           initialType={initialType}
+          enableEmail={enableEmail}
           onClose={() => setIsOpen(false)}
           serviceName={serviceName}
           types={types}

@@ -1260,6 +1260,25 @@ body:has(.serviceOrderDialog[open]) {
   background: #0bb65a;
 }
 
+.serviceOrderEmail {
+  align-items: center;
+  background: #f0f3f8;
+  border-radius: 12px;
+  color: #10233f;
+  display: flex;
+  font-size: 14px;
+  font-weight: 600;
+  justify-content: center;
+  margin-top: 10px;
+  min-height: 48px;
+  text-decoration: none;
+}
+
+.serviceOrderEmail[aria-disabled="true"] {
+  cursor: not-allowed;
+  display: none;
+}
+
 .serviceOrderWhatsApp[aria-disabled="true"] {
   cursor: not-allowed;
   display: none;
