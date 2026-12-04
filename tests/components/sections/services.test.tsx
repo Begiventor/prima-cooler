@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Services } from "@/components/sections/services";
+import { siteConfig } from "@/lib/config";
 import { services } from "@/modules/home/content";
 
 describe("Services", () => {
@@ -62,7 +63,7 @@ describe("Services", () => {
     );
   });
 
-  it("opens Pesan Service Freezer dialog from homepage freezer card", async () => {
+  it("shows freezer-specific types and includes the selected type in WhatsApp and Gmail", async () => {
     render(<Services />);
 
     fireEvent.click(
@@ -79,9 +80,43 @@ describe("Services", () => {
     fireEvent.click(
       within(dialog).getByRole("button", { name: "Pilih jenis freezer" }),
     );
+    expect(
+      within(dialog).getByText("Pilih satu jenis freezer yang ingin diservis."),
+    ).toBeInTheDocument();
+    expect(
+      within(dialog).getByRole("heading", {
+        name: "Freezer Anda yang mana?",
+      }),
+    ).toBeInTheDocument();
+
+    const typeGroup = within(dialog).getByRole("group", {
+      name: "Pilihan jenis freezer",
+    });
+    expect(
+      within(typeGroup)
+        .getAllByRole("button")
+        .map((button) => button.textContent),
+    ).toEqual([
+      "Freezer Chest",
+      "Freezer Upright",
+      "Freezer Showcase",
+      "Freezer Box Mini",
+      "Kembali",
+    ]);
+    expect(within(typeGroup).getAllByRole("img")).toHaveLength(4);
+    expect(
+      within(typeGroup)
+        .getAllByRole("img")
+        .map((image) => image.getAttribute("alt")),
+    ).toEqual([
+      "Freezer chest putih dengan tutup terbuka",
+      "Freezer upright berdiri dengan beberapa rak",
+      "Freezer showcase pintu kaca dengan pencahayaan untuk display produk",
+      "Freezer box mini berwarna putih berukuran ringkas",
+    ]);
 
     fireEvent.click(
-      within(dialog).getByRole("button", { name: /Kulkas 2 Pintu/ }),
+      within(dialog).getByRole("button", { name: /Freezer Showcase/ }),
     );
     fireEvent.click(
       within(dialog).getByRole("button", { name: "Pilih keluhan" }),
@@ -101,7 +136,23 @@ describe("Services", () => {
     }
 
     expect(new URL(href).searchParams.get("text")).toBe(
-      "Halo Prima Cooler, saya ingin service Kulkas 2 Pintu. Keluhan: Tidak dingin.",
+      "Halo Prima Cooler, saya ingin service Freezer Showcase. Keluhan: Tidak dingin.",
+    );
+
+    const gmailLink = within(dialog).getByRole("link", {
+      name: "Lanjut ke Gmail",
+    });
+    const gmailUrl = gmailLink.getAttribute("href");
+    expect(gmailUrl).not.toBeNull();
+    if (!gmailUrl) {
+      throw new Error("Gmail link must be generated from the selected data.");
+    }
+
+    const gmail = new URL(gmailUrl);
+    expect(gmail.searchParams.get("to")).toBe(siteConfig.contact.email);
+    expect(gmail.searchParams.get("su")).toBe("Service Freezer: Freezer Showcase");
+    expect(gmail.searchParams.get("body")).toBe(
+      "Halo Prima Cooler, saya ingin service Freezer Showcase. Keluhan: Tidak dingin.",
     );
   });
 

@@ -17,7 +17,7 @@ export function WhyCta() {
               {whyReasons.map((reason, index) => (
                 <li
                   key={reason}
-                  className="flex gap-2 text-xs font-bold text-ink"
+                  className="flex gap-2 text-sm font-bold text-ink"
                 >
                   <span
                     className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md border border-brand/10 bg-surface-strong text-brand"
@@ -84,10 +84,10 @@ export function WhyCta() {
               className="h-[174px] w-full rounded-md object-cover"
             />
             <figcaption className="mt-3 text-center leading-5 text-ink">
-              <span className="block text-xs font-black text-brand">
+              <span className="block text-sm font-black text-brand">
                 {homeContent.why.technicianCaptionTop}
               </span>
-              <span className="block text-xs">
+              <span className="block text-sm">
                 {homeContent.why.technicianCaptionBottom}
               </span>
             </figcaption>
@@ -96,7 +96,7 @@ export function WhyCta() {
             <h3 className="text-[20px] font-black md:text-2xl">
               {homeContent.why.ctaTitle}
             </h3>
-            <p className="mt-2 text-xs leading-5">
+            <p className="mt-2 text-sm leading-5">
               {homeContent.why.ctaDescription}
             </p>
             <a
@@ -105,7 +105,7 @@ export function WhyCta() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex h-11 items-center justify-center gap-2 rounded-md bg-brand-green px-5 text-sm font-black text-on-whatsapp hover:-translate-y-0.5"
+              className="mt-5 inline-flex h-11 items-center justify-center gap-2 rounded-md bg-brand-green px-5 text-base font-black text-on-whatsapp hover:-translate-y-0.5"
             >
               <WhatsappIcon className="size-4" />
               {homeContent.why.ctaButton}

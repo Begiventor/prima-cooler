@@ -1,5 +1,9 @@
 import { siteConfig } from "@/lib/config";
 
+export function createPhoneUrl(): string {
+  return `tel:${siteConfig.contact.phone}`;
+}
+
 export function createWhatsAppUrl(message: string): string {
   return `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(message)}`;
 }

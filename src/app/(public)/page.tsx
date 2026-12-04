@@ -9,6 +9,7 @@ import { Statistics } from "@/components/sections/statistics";
 import { Brands } from "@/components/sections/brands";
 import { WhyCta } from "@/components/sections/why-cta";
 import { Footer } from "@/components/sections/footer";
+import { FloatingPhone } from "@/components/sections/floating-phone";
 import { siteConfig } from "@/lib/config";
 import { serviceAreas } from "@/modules/area-layanan/data";
 import { homeContent } from "@/modules/home/content";
@@ -21,7 +22,7 @@ export default function HomePage() {
     "@type": "LocalBusiness",
     name: siteConfig.brand,
     description: homeContent.seo.description,
-    telephone: `+${siteConfig.contact.whatsapp}`,
+    telephone: siteConfig.contact.phone,
     email: siteConfig.contact.email,
     openingHoursSpecification: siteConfig.contact.operatingHoursSchema,
     areaServed: [...serviceAreas],
@@ -46,6 +47,7 @@ export default function HomePage() {
         <WhyCta />
       </main>
       <Footer />
+      <FloatingPhone />
     </>
   );
 }
