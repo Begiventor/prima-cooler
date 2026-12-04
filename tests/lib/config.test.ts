@@ -7,8 +7,22 @@ describe("siteConfig", () => {
     expect(siteConfig.contact.whatsapp).toBe("6285718435169");
     expect(siteConfig.contact.whatsappDisplay).toBe("0857-1843-5169");
     expect(siteConfig.contact.email).toBe("primacoolt@gmail.com");
-    expect(siteConfig.contact.operatingHours).toBe("Setiap hari, 08.00–19.00");
-    expect(siteConfig.contact.operatingHoursSchema).toBe("Mo-Su 08:00-19:00");
+    expect(siteConfig.contact.operatingHours).toBe("Setiap Hari 24 Jam");
+    expect(siteConfig.contact.operatingHoursSchema).toEqual([
+      {
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "00:00",
+        closes: "23:59",
+      },
+    ]);
   });
 
   it("does not claim an unconfirmed production domain", () => {

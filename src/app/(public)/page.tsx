@@ -22,7 +22,7 @@ export default function HomePage() {
     description: homeContent.seo.description,
     telephone: `+${siteConfig.contact.whatsapp}`,
     email: siteConfig.contact.email,
-    openingHours: siteConfig.contact.operatingHoursSchema,
+    openingHoursSpecification: siteConfig.contact.operatingHoursSchema,
     areaServed: [...areas],
   };
 

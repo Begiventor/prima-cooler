@@ -227,8 +227,7 @@ export function ContactPage() {
               {siteConfig.contact.operatingHours}
             </p>
             <p className="mt-5 leading-7 text-muted">
-              Silakan hubungi kami pada jam operasional untuk konsultasi dan
-              penjadwalan kunjungan.
+              Hubungi kami untuk konsultasi dan penjadwalan kunjungan.
             </p>
           </aside>
         </div>
