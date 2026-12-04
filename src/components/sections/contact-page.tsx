@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { siteConfig } from "@/lib/config";
-import { createGmailComposeUrl } from "@/lib/contact-links";
+import { createGmailComposeUrl, createPhoneUrl } from "@/lib/contact-links";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
+import { PhoneIcon } from "@/components/sections/phone-icon";
 import {
   contactPageContent,
   createAreaConsultationMessage,
@@ -95,6 +96,21 @@ export function ContactPage() {
                 label="WhatsApp"
                 value={siteConfig.contact.whatsappDisplay}
                 variant="whatsapp"
+              />
+              <ContactMethodCard
+                action={
+                  <a
+                    aria-label="Telepon Prima Cooler"
+                    className="contact-link inline-flex items-center gap-1 font-bold underline-offset-4 hover:underline"
+                    href={createPhoneUrl()}
+                  >
+                    Telepon sekarang <span aria-hidden="true">→</span>
+                  </a>
+                }
+                description="Hubungi kami langsung melalui telepon."
+                label="Telepon"
+                labelIcon={<PhoneIcon className="size-4" />}
+                value={siteConfig.contact.phoneDisplay}
               />
               <ContactMethodCard
                 action={
@@ -271,6 +287,7 @@ interface ContactMethodCardProps {
   action: ReactNode;
   description: string;
   label: string;
+  labelIcon?: ReactNode;
   value: string;
   variant?: "whatsapp";
 }
@@ -279,6 +296,7 @@ function ContactMethodCard({
   action,
   description,
   label,
+  labelIcon,
   value,
   variant,
 }: ContactMethodCardProps) {
@@ -289,8 +307,9 @@ function ContactMethodCard({
       className={`contact-method-card rounded-xl border p-5 ${isWhatsApp ? "contact-method-card--whatsapp" : ""}`}
     >
       <p
-        className={`text-sm font-extrabold ${isWhatsApp ? "contact-whatsapp-link" : "contact-link"}`}
+        className={`flex items-center gap-2 text-sm font-extrabold ${isWhatsApp ? "contact-whatsapp-link" : "contact-link"}`}
       >
+        {labelIcon}
         {label}
       </p>
       <p className="mt-2 text-xl font-black tracking-[-0.03em] text-ink">
