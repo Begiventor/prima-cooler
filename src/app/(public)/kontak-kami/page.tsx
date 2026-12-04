@@ -32,9 +32,7 @@ function createContactJsonLd(): Record<string, unknown> {
     ...(isConfiguredBusinessValue(contact.email)
       ? { email: contact.email }
       : {}),
-    ...(isConfiguredBusinessValue(contact.operatingHoursSchema)
-      ? { openingHours: contact.operatingHoursSchema }
-      : {}),
+    openingHoursSpecification: contact.operatingHoursSchema,
     areaServed: contactPageContent.coverage.map((name) => ({
       "@type": "City",
       name,

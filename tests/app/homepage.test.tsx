@@ -35,7 +35,7 @@ describe("homepage route", () => {
       name: siteConfig.brand,
       telephone: `+${siteConfig.contact.whatsapp}`,
       email: siteConfig.contact.email,
-      openingHours: siteConfig.contact.operatingHoursSchema,
+      openingHoursSpecification: siteConfig.contact.operatingHoursSchema,
       areaServed: [...areas],
     });
     expect(business).not.toHaveProperty("address");

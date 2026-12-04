@@ -8,7 +8,7 @@ describe("Statistics", () => {
 
     expect(screen.getByText("1.500+")).toBeInTheDocument();
     expect(screen.getByText("2.500+")).toBeInTheDocument();
-    expect(screen.getByText("08.00–19.00")).toBeInTheDocument();
+    expect(screen.getByText("Setiap Hari 24 Jam")).toBeInTheDocument();
     expect(screen.getByText("100%")).toBeInTheDocument();
     expect(screen.getByText("jam operasional")).toBeInTheDocument();
   });
