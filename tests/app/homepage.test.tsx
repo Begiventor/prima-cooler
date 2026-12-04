@@ -33,7 +33,7 @@ describe("homepage route", () => {
     expect(business).toMatchObject({
       "@type": "LocalBusiness",
       name: siteConfig.brand,
-      telephone: `+${siteConfig.contact.whatsapp}`,
+      telephone: siteConfig.contact.phone,
       email: siteConfig.contact.email,
       openingHours: siteConfig.contact.operatingHoursSchema,
       areaServed: [...areas],
@@ -41,5 +41,22 @@ describe("homepage route", () => {
     expect(business).not.toHaveProperty("address");
     expect(screen.getByRole("main")).toBeInTheDocument();
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+  });
+
+  it("shows a floating phone link in the bottom-left corner", () => {
+    render(<HomePage />);
+
+    const phoneLinks = screen.getAllByRole("link", {
+      name: "Telepon Prima Cooler",
+    });
+    const floatingPhoneLink = screen.getByTitle("Telepon Prima Cooler");
+
+    expect(phoneLinks).toHaveLength(2);
+    expect(floatingPhoneLink).toHaveAttribute(
+      "href",
+      `tel:${siteConfig.contact.phone}`,
+    );
+    expect(floatingPhoneLink).toHaveClass("fixed", "left-4");
+    expect(floatingPhoneLink.querySelector("svg")).not.toBeNull();
   });
 });

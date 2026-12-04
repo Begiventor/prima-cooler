@@ -1,8 +1,10 @@
 import Image from "next/image";
+import { PhoneIcon } from "@/components/sections/phone-icon";
+import { WhatsappIcon } from "@/components/sections/whatsapp-icon";
 import companyProfile from "@/assets/images/home/company-profile.png";
+import { createPhoneUrl } from "@/lib/contact-links";
 import { getWhatsappUrl } from "@/lib/links";
 import { heroTrust, homeContent } from "@/modules/home/content";
-import { WhatsappIcon } from "@/components/sections/whatsapp-icon";
 
 export function Hero() {
   return (
@@ -19,7 +21,7 @@ export function Hero() {
           <p className="mt-4 max-w-[500px] text-sm leading-6 text-muted min-[640px]:mt-3 min-[640px]:text-[10px] min-[640px]:leading-4 lg:text-sm lg:leading-6">
             {homeContent.hero.description}
           </p>
-          <div className="mt-5 flex flex-col sm:flex-row min-[640px]:mt-4">
+          <div className="mt-5 flex flex-wrap items-center gap-2 min-[640px]:mt-4">
             <a
               href={getWhatsappUrl(
                 "Halo Prima Cooler, saya butuh bantuan service peralatan pendingin.",
@@ -31,6 +33,14 @@ export function Hero() {
             >
               <WhatsappIcon />
               Konsultasi via WhatsApp
+            </a>
+            <a
+              href={createPhoneUrl()}
+              className="inline-flex h-10 items-center justify-center gap-2 self-start rounded-md border border-line bg-surface px-4 text-xs font-bold text-brand shadow-sm transition-colors hover:-translate-y-0.5 hover:bg-surface-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand min-[640px]:h-9 min-[640px]:px-3 min-[640px]:text-[10px] lg:h-10 lg:px-4 lg:text-sm"
+              aria-label="Telepon Prima Cooler"
+            >
+              <PhoneIcon />
+              Telepon
             </a>
           </div>
           <ul className="mt-5 grid max-w-[520px] grid-cols-2 gap-x-4 gap-y-2 text-[11px] text-muted min-[640px]:mt-4 min-[640px]:gap-x-2 min-[640px]:text-[9px] lg:gap-x-4 lg:text-[11px]">

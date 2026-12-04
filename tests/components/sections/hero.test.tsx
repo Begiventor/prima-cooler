@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Hero } from "@/components/sections/hero";
+import { siteConfig } from "@/lib/config";
 
 describe("Hero", () => {
   it("renders the main service heading, supporting image, and trust points", () => {
@@ -27,6 +28,15 @@ describe("Hero", () => {
     expect(url.searchParams.get("text")).toContain(
       "service peralatan pendingin",
     );
+    expect(cta.querySelector("svg")).not.toBeNull();
+  });
+
+  it("provides an accessible phone CTA with an international tel destination", () => {
+    render(<Hero />);
+
+    const cta = screen.getByRole("link", { name: "Telepon Prima Cooler" });
+
+    expect(cta).toHaveAttribute("href", `tel:${siteConfig.contact.phone}`);
     expect(cta.querySelector("svg")).not.toBeNull();
   });
 });

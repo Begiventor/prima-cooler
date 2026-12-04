@@ -4,6 +4,8 @@ export interface SiteConfig {
   contact: {
     whatsapp: string;
     whatsappDisplay: string;
+    phone: string;
+    phoneDisplay: string;
     email: string;
     address: string;
     operatingHours: string;
